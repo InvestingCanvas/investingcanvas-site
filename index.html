@@ -110,6 +110,11 @@ svg text{font-family:var(--f-data);font-size:11px;fill:var(--muted)}
 /* tables */
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px}
 @media (max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.grid-eq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media (max-width:900px){.grid-eq{grid-template-columns:minmax(0,1fr)}}
+.ph{font-size:17px;font-weight:700;margin:0}
+.pn{font-size:12.5px;color:var(--muted);margin:4px 0 12px}
+svg.mini{display:block;width:100%}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)}
@@ -188,7 +193,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <body>
 <header><div class="wrap">
   <a class="brand" href="#top" aria-label="Investing Canvas home"><img class="logo-light" src="assets/logo.png" alt="Investing Canvas" width="88" height="40"><img class="logo-dark" src="assets/logo-white.png" alt="" width="88" height="40"></a>
-  <nav aria-label="Sections"><a href="#performance">Performance</a><a href="#risk">Risk</a><a href="#strategies">Strategies</a><a href="#process">Process</a><a href="#updates">Updates</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Sections"><a href="#performance">Performance</a><a href="#risk">Risk</a><a href="#stats">Statistics</a><a href="#strategies">Strategies</a><a href="#process">Process</a><a href="#updates">Updates</a><a href="#contact">Contact</a></nav>
   <span class="live"><i></i>Updated <span id="asof"></span></span>
 </div></header>
 
@@ -250,6 +255,20 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
         <div class="sec-head" style="margin-bottom:14px"><h2 style="font-size:17px">Largest drawdowns</h2><p>Peak to trough, and time to recover</p></div>
         <div class="dd-list" id="dds"></div>
       </div>
+    </div>
+  </section>
+
+  <section id="stats">
+    <div class="sec-head"><h2>Statistics</h2><p>Every figure from live daily returns since 2 Jan 2024</p></div>
+    <div class="grid-eq">
+      <div class="panel"><h3 class="ph">Daily return distribution</h3><p class="pn">Share of trading days in each return bucket, with the 95% and 99% one-day loss levels</p><svg id="hist" class="mini" role="img" aria-label="Histogram of daily returns"></svg></div>
+      <div class="panel"><h3 class="ph">Rolling 60-day volatility</h3><p class="pn">Annualised, live portfolio vs S&amp;P 500</p><svg id="rvol" class="mini" role="img" aria-label="Rolling volatility chart"></svg></div>
+      <div class="panel"><h3 class="ph">Rolling 12-month return</h3><p class="pn">Return over the previous 252 trading days, portfolio (teal) vs S&amp;P 500 (grey)</p><svg id="r12" class="mini" role="img" aria-label="Rolling 12-month return chart"></svg></div>
+      <div class="panel"><h3 class="ph">Rolling 90-day correlation to the S&amp;P 500</h3><p class="pn">Daily returns. 0 means no relationship, 1 means it moves with the market</p><svg id="rcor" class="mini" role="img" aria-label="Rolling correlation chart"></svg></div>
+    </div>
+    <div class="grid-eq" style="margin-top:20px">
+      <div class="panel"><h3 class="ph">Return profile</h3><table class="risk"><thead><tr><th>Metric</th><th>Portfolio</th><th>S&amp;P 500</th></tr></thead><tbody id="profile"></tbody></table></div>
+      <div class="panel"><h3 class="ph">Volatility by period</h3><p class="pn">The book has changed as strategies were added, so its volatility has too</p><table><thead><tr><th>Period</th><th>Daily vol</th><th>Annualised</th><th>Return</th></tr></thead><tbody id="regimes"></tbody></table></div>
     </div>
   </section>
 
@@ -421,6 +440,82 @@ function draw() {
 document.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => { range = b.dataset.r; document.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); }));
 draw(); let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(draw, 120); });
 $("yr").textContent = S.asOf.slice(0, 4);
+
+// ---------- statistics (all from the live daily curve) ----------
+const R = C.slice(1).map((p, i) => p[1] / C[i][1] - 1), SR = C.slice(1).map((p, i) => p[2] / C[i][2] - 1), D = C.slice(1).map((p) => p[0]);
+const avg = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+const sdv = (a) => { const m = avg(a); return Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / (a.length - 1)); };
+const mom = (a, k) => { const m = avg(a), s = sdv(a); return avg(a.map((x) => ((x - m) / s) ** k)); };
+const q = (a, p) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(p * (s.length - 1))]; };
+const cvar = (a, p) => { const v = q(a, p); const t = a.filter((x) => x <= v); return avg(t); };
+const corrOf = (a, b) => { const ma = avg(a), mb = avg(b); let c = 0, va = 0, vb = 0; a.forEach((x, i) => { c += (x - ma) * (b[i] - mb); va += (x - ma) ** 2; vb += (b[i] - mb) ** 2; }); return c / Math.sqrt(va * vb); };
+const P = (v, d = 2) => pct(v * 100, d);
+
+// monthly up/down capture
+const mp = Object.values(S.monthly).flatMap((o) => Object.values(o));
+const upM = mp.filter((x) => x.s > 0), dnM = mp.filter((x) => x.s < 0);
+const upCap = avg(upM.map((x) => x.p)) / avg(upM.map((x) => x.s)) * 100, dnCap = avg(dnM.map((x) => x.p)) / avg(dnM.map((x) => x.s)) * 100;
+const dds = C.map((p) => p[3]); const ulcer = Math.sqrt(avg(dds.map((x) => x * x)));
+let spk2 = 0; const sdds = C.map((p) => { spk2 = Math.max(spk2, p[2]); return (p[2] / spk2 - 1) * 100; });
+const sulcer = Math.sqrt(avg(sdds.map((x) => x * x)));
+const longest = Math.max(...eps.map((e) => days(e.peak, e.rec || S.asOf)));
+const up = R.filter((x) => x > 0), dn = R.filter((x) => x < 0), sup = SR.filter((x) => x > 0), sdn = SR.filter((x) => x < 0);
+$("profile").innerHTML = [
+  ["Daily volatility", P(sdv(R)).replace("+", ""), P(sdv(SR)).replace("+", "")],
+  ["Positive days", (up.length / R.length * 100).toFixed(1) + "%", (sup.length / SR.length * 100).toFixed(1) + "%"],
+  ["Average up day / down day", `${P(avg(up))} / ${P(avg(dn))}`, `${P(avg(sup))} / ${P(avg(sdn))}`],
+  ["Best / worst day", `${P(Math.max(...R))} / ${P(Math.min(...R))}`, `${P(Math.max(...SR))} / ${P(Math.min(...SR))}`],
+  ["1-day VaR 95% / 99%", `${P(q(R, .05))} / ${P(q(R, .01))}`, `${P(q(SR, .05))} / ${P(q(SR, .01))}`],
+  ["Expected shortfall 95% / 99%", `${P(cvar(R, .05))} / ${P(cvar(R, .01))}`, `${P(cvar(SR, .05))} / ${P(cvar(SR, .01))}`],
+  ["Skew (daily)", sign(mom(R, 3), 2), sign(mom(SR, 3), 2)],
+  ["Excess kurtosis (daily)", mom(R, 4) - 3 >= 0 ? (mom(R, 4) - 3).toFixed(1) : sign(mom(R, 4) - 3), (mom(SR, 4) - 3).toFixed(1)],
+  ["Up-market capture (monthly)", upCap.toFixed(0) + "%", "100%"],
+  [`Down-market capture (monthly)<small style="display:block;color:var(--muted);font-size:12px">Below 0% = made money on average in the S&amp;P's down months</small>`, sign(dnCap, 0) + "%", "100%"],
+  ["Ulcer index", ulcer.toFixed(2), sulcer.toFixed(2)],
+  ["Days below previous high", (dds.filter((x) => x < 0).length / dds.length * 100).toFixed(0) + "%", (sdds.filter((x) => x < 0).length / sdds.length * 100).toFixed(0) + "%"],
+  ["Longest time to a new high", `${longest} days`, "–"],
+].map(([a, b, c]) => `<tr><td>${a}</td><td class="num">${b}</td><td class="num">${c}</td></tr>`).join("");
+
+// volatility by period
+const periods = [["2024-01-01", "2025-12-31", "2024–25"], ["2026-01-01", "2026-04-30", "Jan–Apr 2026"], ["2026-05-01", "2026-10-18", "May–Oct 2026"], ["2026-10-19", "9999", "Since 19 Oct 2026, all six strategies"]];
+$("regimes").innerHTML = periods.map(([a, b, lab]) => { const r = R.filter((_, i) => D[i] >= a && D[i] <= b); if (r.length < 5) return ""; const tot = r.reduce((x, y) => x * (1 + y), 1) - 1;
+  return `<tr><td>${lab}<small style="display:block;color:var(--muted);font-size:12px">${r.length} trading days</small></td><td class="num">${(sdv(r) * 100).toFixed(2)}%</td><td class="num">${(sdv(r) * Math.sqrt(252) * 100).toFixed(1)}%</td><td class="num ${cls(tot)}">${P(tot, 1)}</td></tr>`; }).join("");
+
+// small charts
+function mini(id, dates, series, o = {}) {
+  const svg = $(id); const W = svg.clientWidth || 500, H = o.h || 200, L = 6, Rr = 46, T = 8, B = 22;
+  const all = series.flatMap((s) => s.v.filter((x) => x != null)); let lo = Math.min(...all, o.min ?? Infinity), hi = Math.max(...all, o.max ?? -Infinity);
+  const pd = (hi - lo) * 0.08 || 1; lo -= pd; hi += pd;
+  const xs = (i) => L + (i / (dates.length - 1)) * (W - L - Rr), ys = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  const span = hi - lo, st = [0.1, 0.2, 0.25, 0.5, 1, 2, 5, 10, 20, 25, 50, 100].find((s) => span / s <= 5) || 100;
+  let g = ""; for (let v = Math.ceil(lo / st) * st; v <= hi; v += st) g += `<line x1="${L}" x2="${W - Rr}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--soft)"/><text x="${W - Rr + 6}" y="${ys(v) + 4}">${o.fmt ? o.fmt(v) : +v.toFixed(2)}</text>`;
+  let ly = ""; dates.forEach((d, i) => { const y = d.slice(0, 4); if (i && y !== ly) g += `<line x1="${xs(i)}" x2="${xs(i)}" y1="${T}" y2="${H - B}" stroke="var(--soft)"/><text x="${xs(i) + 3}" y="${H - 6}">${y}</text>`; ly = y; });
+  if (o.zero && lo < 0 && hi > 0) g += `<line x1="${L}" x2="${W - Rr}" y1="${ys(0)}" y2="${ys(0)}" stroke="var(--muted)" stroke-width="1" opacity=".5"/>`;
+  const path = (v) => { let s = "", pen = false; v.forEach((x, i) => { if (x == null) { pen = false; return; } s += `${pen ? "L" : "M"}${xs(i).toFixed(1)},${ys(x).toFixed(1)}`; pen = true; }); return s; };
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  svg.innerHTML = g + series.map((s) => `<path d="${path(s.v)}" fill="none" stroke="${s.c}" stroke-width="${s.w || 1.8}"/>`).join("");
+}
+const roll = (n, f) => R.map((_, i) => (i + 1 < n ? null : f(i - n + 1, i + 1)));
+const vol60 = roll(60, (a, b) => sdv(R.slice(a, b)) * Math.sqrt(252) * 100), svol60 = roll(60, (a, b) => sdv(SR.slice(a, b)) * Math.sqrt(252) * 100);
+const cor90 = roll(90, (a, b) => corrOf(R.slice(a, b), SR.slice(a, b)));
+const r12 = C.slice(1).map((p, i) => (i + 1 < 252 ? null : (p[1] / C[i + 1 - 252][1] - 1) * 100)), sr12 = C.slice(1).map((p, i) => (i + 1 < 252 ? null : (p[2] / C[i + 1 - 252][2] - 1) * 100));
+function hist() {
+  const svg = $("hist"); const W = svg.clientWidth || 500, H = 200, L = 6, Rr = 10, T = 8, B = 22, bw = 0.5;
+  const lo = -5, hi = 5, nb = (hi - lo) / bw, cnt = Array(nb).fill(0);
+  R.forEach((r) => { const k = Math.min(nb - 1, Math.max(0, Math.floor((r * 100 - lo) / bw))); cnt[k]++; });
+  const mx = Math.max(...cnt) / R.length * 100; const xs = (v) => L + ((v - lo) / (hi - lo)) * (W - L - Rr), ys = (v) => T + (1 - v / (mx * 1.1)) * (H - T - B);
+  let g = ""; for (let v = lo; v <= hi; v += 1) g += `<text x="${xs(v)}" y="${H - 6}" text-anchor="middle">${v > 0 ? "+" : ""}${v}%</text>`;
+  g += cnt.map((c, k) => { const v = lo + k * bw, sh = c / R.length * 100; return `<rect x="${xs(v) + 1}" y="${ys(sh)}" width="${xs(v + bw) - xs(v) - 2}" height="${H - B - ys(sh)}" rx="2" fill="${v < 0 ? "var(--neg)" : "var(--teal)"}" opacity="${v < 0 ? .75 : .85}"/>`; }).join("");
+  [[q(R, .05), "95%"], [q(R, .01), "99%"]].forEach(([v, lab]) => { g += `<line x1="${xs(v * 100)}" x2="${xs(v * 100)}" y1="${T}" y2="${H - B}" stroke="var(--ink)" stroke-dasharray="3 3"/><text x="${xs(v * 100) - 4}" y="${T + 10}" text-anchor="end">${lab} ${P(v, 1)}</text>`; });
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H); svg.innerHTML = g;
+}
+function drawStats() {
+  hist();
+  mini("rvol", D, [{ v: svol60, c: "var(--bench)", w: 1.4 }, { v: vol60, c: "var(--teal)", w: 2 }], { fmt: (v) => v.toFixed(0) + "%", min: 0 });
+  mini("r12", D, [{ v: sr12, c: "var(--bench)", w: 1.4 }, { v: r12, c: "var(--teal)", w: 2 }], { fmt: (v) => (v > 0 ? "+" : "") + v.toFixed(0) + "%", zero: true });
+  mini("rcor", D, [{ v: cor90, c: "var(--teal)", w: 2 }], { fmt: (v) => v.toFixed(1), zero: true, min: -0.2, max: 1 });
+}
+drawStats(); addEventListener("resize", () => { clearTimeout(window.__st); window.__st = setTimeout(drawStats, 150); });
 
 // latest Substack posts (data/posts.json is baked in by the weekly build)
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
