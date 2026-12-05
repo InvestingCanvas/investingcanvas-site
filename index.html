@@ -161,7 +161,24 @@ tr:last-child td{border-bottom:none}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cta{background:#164b56}}
 :root[data-theme="dark"] .cta{background:#164b56}
 @media (max-width:760px){.cta{grid-template-columns:minmax(0,1fr);padding:24px}}
-.notes{font-size:12.5px;color:var(--muted);line-height:1.6;padding-block:32px 48px;max-width:90ch}
+.notes{font-size:12.5px;color:var(--muted);line-height:1.6;padding-block:32px 40px;max-width:90ch}
+.cta .mail{font-family:var(--f-data);font-size:15px;opacity:1;user-select:all;margin-top:14px}
+/* substack posts */
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.posts{grid-template-columns:minmax(0,1fr)}}
+.post{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;color:var(--ink);text-decoration:none}
+.post:hover{border-color:var(--teal)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--soft);display:block}
+.post div{padding:16px;display:grid;gap:6px}
+.post time{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.post h3{font-size:16px;line-height:1.3;margin:0;font-weight:700;text-wrap:balance}
+.post p{font-family:var(--f-text);font-size:14.5px;color:var(--muted);margin:0;line-height:1.45}
+.more{margin:16px 0 0;font-size:14px;font-weight:600}
+.more a{text-decoration:none}
+footer{border-top:1px solid var(--line);background:var(--surface)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:20px;font-size:13px;color:var(--muted)}
+.social{display:flex;gap:18px;flex-wrap:wrap}
+.social a{color:var(--muted);text-decoration:none;font-weight:600} .social a:hover{color:var(--teal)}
 .notes p{margin:0 0 8px}
 .proto{background:var(--soft);border:1px dashed var(--amber);color:var(--ink);border-radius:10px;padding:10px 14px;font-size:13px;margin-top:22px}
 .proto b{color:var(--amber)}
@@ -171,7 +188,7 @@ tr:last-child td{border-bottom:none}
 <body>
 <header><div class="wrap">
   <a class="brand" href="#top" aria-label="Investing Canvas home"><img class="logo-light" src="assets/logo.png" alt="Investing Canvas" width="88" height="40"><img class="logo-dark" src="assets/logo-white.png" alt="" width="88" height="40"></a>
-  <nav aria-label="Sections"><a href="#performance">Performance</a><a href="#risk">Risk</a><a href="#strategies">Strategies</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Sections"><a href="#performance">Performance</a><a href="#risk">Risk</a><a href="#strategies">Strategies</a><a href="#process">Process</a><a href="#updates">Updates</a><a href="#contact">Contact</a></nav>
   <span class="live"><i></i>Updated <span id="asof"></span></span>
 </div></header>
 
@@ -258,12 +275,18 @@ tr:last-child td{border-bottom:none}
     </div>
   </section>
 
+  <section id="updates" hidden>
+    <div class="sec-head"><h2>Weekly updates</h2><p>Every week's results, written up on Substack</p></div>
+    <div class="posts" id="posts"></div>
+    <p class="more"><a href="https://investingcanvas.substack.com" target="_blank" rel="noopener">Read every update and subscribe on Substack &rarr;</a></p>
+  </section>
+
   <section id="contact">
     <div class="cta">
-      <div><h2>For allocators</h2><p>I'm open to conversations with allocators and seeding programmes. Full daily return series, broker statements and strategy documentation are available on request.</p></div>
+      <div><h2>For allocators</h2><p>I'm open to conversations with allocators and seeding programmes. Full daily return series, broker statements and strategy documentation are available on request.</p><p class="mail">info@investingcanvas.com</p></div>
       <div class="links">
+        <a href="mailto:info@investingcanvas.com?subject=Investing%20Canvas%20enquiry">Email me <span>&rarr;</span></a>
         <a href="https://investingcanvas.substack.com" target="_blank" rel="noopener">Weekly updates on Substack <span>&rarr;</span></a>
-        <a href="https://investingcanvas.substack.com" target="_blank" rel="noopener">Get in touch <span>&rarr;</span></a>
       </div>
     </div>
   </section>
@@ -273,6 +296,19 @@ tr:last-child td{border-bottom:none}
     <p><b>Important.</b> Past performance does not guarantee future results. This page is information about a personal trading account, not an offer to manage money or a solicitation of any kind, and nothing here is investment advice.</p>
   </div>
 </main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="yr">2026</span> Investing Canvas</span>
+    <nav aria-label="Social links" class="social">
+      <a href="https://investingcanvas.substack.com" target="_blank" rel="noopener">Substack</a>
+      <a href="https://x.com/InvestingCanvas" target="_blank" rel="noopener">X</a>
+      <a href="https://www.youtube.com/@InvestingCanvas" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.instagram.com/investingcanvas/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/in/louis-paul-7169a6367/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
 
 <script>
 (async () => {
@@ -384,6 +420,16 @@ function draw() {
 }
 document.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => { range = b.dataset.r; document.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); }));
 draw(); let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(draw, 120); });
+$("yr").textContent = S.asOf.slice(0, 4);
+
+// latest Substack posts (data/posts.json is baked in by the weekly build)
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+fetch("data/posts.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : [])).then((posts) => {
+  const ok = posts.filter((p) => /^https:\/\/investingcanvas\.substack\.com\//.test(p.url));
+  if (!ok.length) return;
+  $("posts").innerHTML = ok.map((p) => `<a class="post" href="${esc(p.url)}" target="_blank" rel="noopener">${p.image && /^https:\/\//.test(p.image) ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : ""}<div><time datetime="${esc(p.date)}">${fmtDate(p.date)}</time><h3>${esc(p.title)}</h3><p>${esc(p.blurb)}</p></div></a>`).join("");
+  $("updates").hidden = false;
+}).catch(() => {});
 })();
 </script>
 </body>
