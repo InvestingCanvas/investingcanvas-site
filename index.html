@@ -121,6 +121,7 @@ svg text{font-family:var(--f-data);font-size:11px;fill:var(--muted)}
 .ph{font-size:17px;font-weight:700;margin:0}
 .pn{font-size:12.5px;color:var(--muted);margin:4px 0 12px}
 svg.mini{display:block;width:100%}
+.kpi-note{font-size:12.5px;color:var(--muted);margin:14px 0 0;max-width:90ch;line-height:1.55}
 /* event markers */
 .events{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--soft);display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 20px;font-size:13px;color:var(--muted)}
 .events li{display:flex;gap:9px;align-items:baseline}
@@ -232,7 +233,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <header><div class="wrap">
   <a class="brand" href="#top" aria-label="Investing Canvas home"><img class="logo-light" src="assets/logo.png" alt="Investing Canvas" width="88" height="40"><img class="logo-dark" src="assets/logo-white.png" alt="" width="88" height="40"></a>
   <nav aria-label="Sections"><a href="#performance">Performance</a><a href="#risk">Risk</a><a href="#stats">Statistics</a><a href="#strategies">Strategies</a><a href="#process">Process</a><a href="#updates">Updates</a><a href="#contact">Contact</a></nav>
-  <span class="live"><i></i>Updated <span id="asof"></span></span>
+  <span class="live" title="Updated automatically after every US trading day"><i></i>Data to <span id="asof"></span></span>
 </div></header>
 
 <main class="wrap" id="top">
@@ -241,6 +242,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     <h1>Six rules-based strategies. One real-money track record.</h1>
     <p class="lede">A fully systematic long/short portfolio trading US stocks, Australian stocks and 51 futures markets. Every figure on this page comes from live Interactive Brokers accounts, net of all costs, since January 2024. Nothing here is backtested.</p>
     <div class="kpis" id="kpis"></div>
+    <p class="kpi-note">Headline figures start on 1 Jan 2025, the first full year with the core system running. 2024 was the build-out year: fewer strategies on a much smaller account. The complete record from 2 Jan 2024 is in the chart, tables and statistics below. Returns to <span id="asof2"></span>, updated automatically after every US trading day.</p>
     <dl class="facts">
       <div class="fact"><dt>Inception</dt><dd>2 Jan 2024</dd></div>
       <div class="fact"><dt>Base currency</dt><dd>GBP</dd></div>
@@ -386,16 +388,17 @@ const sign = (v, d = 1) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFi
 const pct = (v, d = 1) => sign(v, d) + "%";
 const cls = (v) => (v >= 0 ? "pos" : "neg");
 const fmtDate = (d, opt = { day: "numeric", month: "short", year: "numeric" }) => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", opt);
-$("asof").textContent = fmtDate(S.asOf);
+$("asof").textContent = fmtDate(S.asOf); $("asof2").textContent = fmtDate(S.asOf);
 
 // KPIs
 const ytd = S.yearly["2026"];
+const H = S.s25 || S; // headline period: since Jan 2025 (core system fully running); full record from Jan 2024 below
 $("kpis").innerHTML = [
-  [pct(S.total), "Since inception", `S&P 500 ${pct(S.spyTotal)}`, S.total],
-  [pct(S.cagr), "Annualised return", `S&P 500 ${pct(S.spyCagr)}`, S.cagr],
-  [pct(ytd.p), "2026 year to date", `S&P 500 ${pct(ytd.s)}`, ytd.p],
-  [S.sharpe.toFixed(2), "Sharpe ratio", `S&P 500 ${S.spySharpe.toFixed(2)}`, 1],
-  [pct(S.maxdd, 2), "Max drawdown", `S&P 500 ${pct(S.spyMaxdd)}`, -1],
+  [pct(H.total), "Since Jan 2025", `S&P 500 ${pct(H.spyTotal)}`, H.total],
+  [pct(H.cagr), "Annualised since 2025", `S&P 500 ${pct(H.spyCagr)}`, H.cagr],
+  [pct(ytd.p), `${S.asOf.slice(0, 4)} year to date`, `S&P 500 ${pct(ytd.s)}`, ytd.p],
+  [H.sharpe.toFixed(2), "Sharpe since 2025", `S&P 500 ${H.spySharpe.toFixed(2)}`, 1],
+  [pct(S.maxdd, 2), "Max drawdown, all live", `S&P 500 ${pct(S.spyMaxdd)}`, -1],
 ].map(([b, s, m, v]) => `<div class="kpi"><b class="${v >= 0 ? "" : "neg"}">${b}</b><span>${s}</span><small>${m}</small></div>`).join("");
 
 // years
@@ -458,10 +461,11 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
 
 // charts
 const NS = "http://www.w3.org/2000/svg";
-let range = "all";
+let range = S.s25 ? "2025" : "all";
+document.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.r === range));
 function slice() {
   if (range === "all") return C;
-  const start = range === "2026" ? "2025-12-31" : range === "2025" ? "2024-12-31" : (() => { const d = new Date(S.asOf); d.setFullYear(d.getFullYear() - 1); return d.toISOString().slice(0, 10); })();
+  const start = range === "2026" ? "2026-01-01" : range === "2025" ? "2025-01-01" : (() => { const d = new Date(S.asOf); d.setFullYear(d.getFullYear() - 1); return d.toISOString().slice(0, 10); })();
   const i = Math.max(0, C.findIndex((p) => p[0] >= start) - 1); const b = C[i];
   let pk = 0;
   return C.slice(i).map((p) => { const v = p[1] / b[1] * 100; pk = Math.max(pk, v); return [p[0], v, p[2] / b[2] * 100, (v / pk - 1) * 100]; });
