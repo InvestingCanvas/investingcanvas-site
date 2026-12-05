@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Investing Canvas | Live Systematic Trading Track Record</title>
-<meta name="description" content="Live, broker-verified track record of a multi-strategy systematic portfolio across global stocks and futures. Updated from Interactive Brokers.">
+<meta name="description" content="Live, broker-verified track record of a multi-strategy systematic portfolio across individual global equities and futures. Updated from Interactive Brokers.">
 <meta property="og:title" content="Investing Canvas | Live Systematic Trading Track Record">
 <meta property="og:description" content="Rules-based, multi-strategy. One real-money track record since January 2024.">
 <meta property="og:type" content="website">
@@ -215,10 +215,10 @@ tr:last-child td{border-bottom:none}
 @media (max-width:900px){.strats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.strats{grid-template-columns:minmax(0,1fr)}}
 .strat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
-.strat .meta{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.strat .meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .strat h3{font-size:17px;margin:10px 0 6px;font-weight:700}
 .strat p{font-family:var(--f-text);font-size:15px;color:var(--muted);margin:0;line-height:1.5}
-.chip{font:600 11px var(--f-display);letter-spacing:.04em;text-transform:none;padding:2px 8px;border-radius:20px;background:var(--soft);color:var(--ink)}
+.chip{white-space:nowrap;font:600 11px var(--f-display);letter-spacing:.04em;text-transform:none;padding:2px 8px;border-radius:20px;background:var(--soft);color:var(--ink)}
 .chip.core{background:var(--teal);color:var(--surface)}
 
 /* process */
@@ -275,7 +275,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     <div class="hero-copy">
     <div class="eyebrow">Live systematic multi-strategy book</div>
     <h1>Rules-based strategies. One real-money track record.</h1>
-    <p class="lede">A fully systematic long/short portfolio trading global stocks and 51 futures markets. Every figure on this page comes from live Interactive Brokers accounts, net of all costs, since January 2024. Nothing here is backtested.</p>
+    <p class="lede">A fully systematic long/short portfolio trading individual global equities and 51 futures markets. Every figure on this page comes from live Interactive Brokers accounts, net of all costs, since January 2024. Nothing here is backtested.</p>
     <div class="hero-cta"><a class="btn" href="assets/investing-canvas-factsheet.pdf" target="_blank" rel="noopener">Download factsheet (PDF)</a><a class="btn ghost" href="#contact">For allocators</a></div>
     </div>
     <aside class="livecard" aria-label="Live book summary">
@@ -293,7 +293,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <div class="fact"><dt>Base currency</dt><dd>GBP</dd></div>
       <div class="fact"><dt>Broker</dt><dd>Interactive Brokers</dd></div>
       <div class="fact"><dt>Strategies</dt><dd>Multi-strategy, fully automated</dd></div>
-      <div class="fact"><dt>Markets</dt><dd>Global stocks · Futures</dd></div>
+      <div class="fact"><dt>Markets</dt><dd>Individual global equities · Futures</dd></div>
       <div class="fact"><dt>Return basis</dt><dd>TWR, net of costs</dd></div>
     </dl>
     <div class="proto"><b>Preview.</b> Figures are being reconciled with IBKR PortfolioAnalyst before this site goes live.</div>
@@ -367,12 +367,12 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   <section id="strategies">
     <div class="sec-head"><h2>Strategies</h2><p>Different styles and holding periods, so they tend to struggle at different times</p></div>
     <div class="strats">
-      <div class="strat"><div class="meta"><span>Global stocks · long</span><span class="chip core">Since Jan 2024</span></div><h3>Fast Mean Reversion</h3><p>Buys large companies after sharp short-term drops and sells into the first rebound. Short holding periods, many trades.</p></div>
-      <div class="strat"><div class="meta"><span>Global stocks · long</span><span class="chip">Since Sep 2025</span></div><h3>Fast Momentum</h3><p>Holds the strongest stocks and steps aside to cash when the broad market trend turns down.</p></div>
+      <div class="strat"><div class="meta"><span>Individual global equities · long</span><span class="chip core">Since Jan 2024</span></div><h3>Fast Mean Reversion</h3><p>Buys large companies after sharp short-term drops and sells into the first rebound. Short holding periods, many trades.</p></div>
+      <div class="strat"><div class="meta"><span>Individual global equities · long</span><span class="chip">Since Sep 2025</span></div><h3>Fast Momentum</h3><p>Holds the strongest stocks and steps aside to cash when the broad market trend turns down.</p></div>
       <div class="strat"><div class="meta"><span>Futures · long/short</span><span class="chip">Since Oct 2026</span></div><h3>Futures Trend</h3><p>Follows trends across 51 futures markets: equity indices, rates, currencies, metals, energy and agriculture. Built to make money when stocks fall hard.</p></div>
-      <div class="strat"><div class="meta"><span>Global stocks · long</span><span class="chip">Since May 2026</span></div><h3>Trend Following</h3><p>Rides breakouts in stocks and holds them while the trend lasts, cutting losers quickly.</p></div>
-      <div class="strat"><div class="meta"><span>Global stocks · long</span><span class="chip">Since May 2026</span></div><h3>Weekly Momentum</h3><p>Holds the strongest stocks in its universe, reviewed once a week.</p></div>
-      <div class="strat"><div class="meta"><span>Global stocks · long</span><span class="chip">Since May 2026</span></div><h3>Weekly Mean Reversion</h3><p>Buys stocks after weekly sell-offs and exits on the recovery.</p></div>
+      <div class="strat"><div class="meta"><span>Individual global equities · long</span><span class="chip">Since May 2026</span></div><h3>Trend Following</h3><p>Rides breakouts in stocks and holds them while the trend lasts, cutting losers quickly.</p></div>
+      <div class="strat"><div class="meta"><span>Individual global equities · long</span><span class="chip">Since May 2026</span></div><h3>Weekly Momentum</h3><p>Holds the strongest stocks in its universe, reviewed once a week.</p></div>
+      <div class="strat"><div class="meta"><span>Individual global equities · long</span><span class="chip">Since May 2026</span></div><h3>Weekly Mean Reversion</h3><p>Buys stocks after weekly sell-offs and exits on the recovery.</p></div>
     </div>
     <div class="grid-eq" id="sleevewrap" style="margin-top:20px" hidden>
       <div class="panel"><h3 class="ph">What drove returns</h3><p class="pn" id="contribnote">Each strategy's contribution to the whole book, in percentage points, since all equity strategies went live on 1 May 2026</p><div id="contrib" class="contrib"></div></div>
@@ -384,7 +384,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     <div class="sec-head"><h2>How it's run</h2><p>The rules, not the parameters</p></div>
     <div class="principles">
       <div class="pr"><h3>Fully systematic</h3><p>Every entry, exit and position size comes from code. Orders are generated each day and placed automatically. There are no discretionary overrides.</p></div>
-      <div class="pr"><h3>Diversified by design</h3><p>Mean reversion, momentum and trend, across global stocks and futures, long and short. The futures book has been the offset when equities sell off.</p></div>
+      <div class="pr"><h3>Diversified by design</h3><p>Mean reversion, momentum and trend, across individual global equities and futures, long and short. The futures book has been the offset when equities sell off.</p></div>
       <div class="pr"><h3>Risk-based sizing</h3><p>Positions are sized by volatility, with caps per position, per strategy and per market, so no single trade or sleeve can dominate the book.</p></div>
       <div class="pr"><h3>Checked every day</h3><p>Live fills are reconciled against the model every day and any gaps are fixed the same day. Every strategy was tested over many years of history before it ran with real money.</p></div>
     </div>
@@ -510,7 +510,7 @@ const EVENTS = [
   { d: "2025-03-13", t: "Deepest drawdown bottoms at −13.45%, recovered by August" },
   { d: "2025-04-08", t: "Tariff crash: S&P 500 −12.1% in four days, portfolio +0.8%" },
   { d: "2025-09-30", t: "Best month on record: +16.9% (S&P 500 +3.6%)" },
-  { d: "2026-05-01", t: "New global stock strategies go live" },
+  { d: "2026-05-01", t: "New global equity strategies go live" },
   { d: "2026-10-19", t: "Futures trend added: full multi-strategy book live" },
   { d: "2026-11-20", t: "S&P 500 −8.6% in a week, portfolio +0.3%" },
 ].filter((e) => e.d <= S.asOf);
