@@ -339,7 +339,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   </section>
 
   <section id="risk">
-    <div class="sec-head"><h2>Risk</h2><p>Annualised from daily returns since inception</p></div>
+    <div class="sec-head"><h2>Risk</h2><p>Annualised from live daily returns since 1 Jan 2025</p></div>
     <div class="grid2">
       <div class="panel">
         <table class="risk"><thead><tr><th>Metric</th><th>Portfolio</th><th>S&amp;P 500</th></tr></thead><tbody id="riskbody"></tbody></table>
@@ -352,7 +352,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   </section>
 
   <section id="stats">
-    <div class="sec-head"><h2>Statistics</h2><p>Every figure from live daily returns since 2 Jan 2024</p></div>
+    <div class="sec-head"><h2>Statistics</h2><p>Every figure from live daily returns since 1 Jan 2025</p></div>
     <div class="grid-eq">
       <div class="panel"><h3 class="ph">Daily return distribution</h3><p class="pn">Share of trading days in each return bucket, with the 95% and 99% one-day loss levels</p><svg id="hist" class="mini" role="img" aria-label="Histogram of daily returns"></svg></div>
       <div class="panel"><h3 class="ph">Rolling 60-day volatility</h3><p class="pn">Annualised, live portfolio vs S&amp;P 500</p><svg id="rvol" class="mini" role="img" aria-label="Rolling volatility chart"></svg></div>
@@ -445,7 +445,7 @@ $("kpis").innerHTML = [
   [pct(H.cagr), "Annualised since 2025", `S&P 500 ${pct(H.spyCagr)}`, H.cagr],
   [pct(ytd.p), `${S.asOf.slice(0, 4)} year to date`, `S&P 500 ${pct(ytd.s)}`, ytd.p],
   [H.sharpe.toFixed(2), "Sharpe since 2025", `S&P 500 ${H.spySharpe.toFixed(2)}`, 1],
-  [pct(S.maxdd, 2), "Max drawdown, all live", `S&P 500 ${pct(S.spyMaxdd)}`, -1],
+  [pct(S.maxdd, 2), "Max drawdown since 2025", `S&P 500 ${pct(S.spyMaxdd)}`, -1],
 ].map(([b, s, m, v]) => `<div class="kpi"><b class="${v >= 0 ? "" : "neg"}">${b}</b><span>${s}</span><small>${m}</small></div>`).join("");
 
 // heatmap
@@ -458,22 +458,25 @@ $("heat").innerHTML = `<thead><tr><th></th>${M.map((m) => `<th>${m}</th>`).join(
 
 // risk table
 const posM = (S.winMonths / S.nMonths * 100);
+const K = S.s25 && S.s25.sortino != null ? S.s25 : S; // risk figures from 1 Jan 2025
 $("riskbody").innerHTML = [
-  ["Annualised return", pct(S.cagr), pct(S.spyCagr)],
-  ["Volatility", S.vol.toFixed(1) + "%", S.spyVol.toFixed(1) + "%"],
-  ["Sharpe ratio", S.sharpe.toFixed(2), S.spySharpe.toFixed(2)],
-  ["Sortino ratio", S.sortino.toFixed(2), "–"],
-  ["Max drawdown", pct(S.maxdd, 2), pct(S.spyMaxdd, 2)],
-  ["Return / max drawdown", S.calmar.toFixed(2), (S.spyCagr / -S.spyMaxdd).toFixed(2)],
-  ["Beta to S&P 500", S.beta.toFixed(2), "1.00"],
-  ["Correlation to S&P 500", S.corr.toFixed(2), "1.00"],
-  ["Positive months", `${S.winMonths} of ${S.nMonths}`, "–"],
-  ["Best / worst month", `${pct(S.bestM)} / ${pct(S.worstM)}`, "–"],
+  ["Annualised return", pct(K.cagr), pct(K.spyCagr)],
+  ["Volatility", K.vol.toFixed(1) + "%", K.spyVol.toFixed(1) + "%"],
+  ["Sharpe ratio", K.sharpe.toFixed(2), K.spySharpe.toFixed(2)],
+  ["Sortino ratio", K.sortino.toFixed(2), "–"],
+  ["Max drawdown", pct(K.maxdd, 2), pct(K.spyMaxdd, 2)],
+  ["Return / max drawdown", K.calmar.toFixed(2), (K.spyCagr / -K.spyMaxdd).toFixed(2)],
+  ["Beta to S&P 500", K.beta.toFixed(2), "1.00"],
+  ["Correlation to S&P 500", K.corr.toFixed(2), "1.00"],
+  ["Positive months", `${K.winMonths} of ${K.nMonths}`, "–"],
+  ["Best / worst month", `${pct(K.bestM)} / ${pct(K.worstM)}`, "–"],
 ].map(([a, b, c]) => `<tr><td>${a}</td><td class="num">${b}</td><td class="num">${c}</td></tr>`).join("");
 
 // drawdown episodes
-const C = S.curve; const eps = []; let pk = C[0], ep = null;
-C.forEach((p) => { if (p[1] >= pk[1]) { if (ep) { ep.rec = p[0]; eps.push(ep); ep = null; } pk = p; } else { const dd = (p[1] / pk[1] - 1) * 100; if (!ep) ep = { peak: pk[0], dd, trough: p[0] }; else if (dd < ep.dd) { ep.dd = dd; ep.trough = p[0]; } } });
+const C = S.curve;
+const C25 = (() => { const i = Math.max(0, C.findIndex((p) => p[0] >= "2025-01-01") - 1); let m = 0; return C.slice(i).map((p) => { m = Math.max(m, p[1]); return [p[0], p[1], p[2], (p[1] / m - 1) * 100]; }); })();
+const eps = []; let pk = C25[0], ep = null;
+C25.forEach((p) => { if (p[1] >= pk[1]) { if (ep) { ep.rec = p[0]; eps.push(ep); ep = null; } pk = p; } else { const dd = (p[1] / pk[1] - 1) * 100; if (!ep) ep = { peak: pk[0], dd, trough: p[0] }; else if (dd < ep.dd) { ep.dd = dd; ep.trough = p[0]; } } });
 if (ep) { ep.rec = null; eps.push(ep); }
 const days = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
 const short = (d) => fmtDate(d, { month: "short", year: "numeric" });
@@ -506,8 +509,6 @@ const EVENTS = [
   { d: "2025-03-13", t: "Deepest drawdown bottoms at −13.45%, recovered by August" },
   { d: "2025-04-08", t: "Tariff crash: S&P 500 −12.1% in four days, portfolio +0.8%" },
   { d: "2025-09-30", t: "Best month on record: +16.9% (S&P 500 +3.6%)" },
-  { d: "2026-05-01", t: "New global equity strategies go live" },
-  { d: "2026-10-19", t: "Futures trend added: full multi-strategy book live" },
   { d: "2026-11-20", t: "S&P 500 −8.6% in a week, portfolio +0.3%" },
 ].filter((e) => e.d <= S.asOf);
 $("events").innerHTML = EVENTS.map((e, k) => `<li><b>${k + 1}</b><span><time datetime="${e.d}">${fmtDate(e.d)}</time>${esc(e.t)}</span></li>`).join("");
@@ -583,7 +584,7 @@ draw(); let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTim
 $("yr").textContent = S.asOf.slice(0, 4);
 
 // ---------- statistics (all from the live daily curve) ----------
-const R = C.slice(1).map((p, i) => p[1] / C[i][1] - 1), SR = C.slice(1).map((p, i) => p[2] / C[i][2] - 1), D = C.slice(1).map((p) => p[0]);
+const R = C25.slice(1).map((p, i) => p[1] / C25[i][1] - 1), SR = C25.slice(1).map((p, i) => p[2] / C25[i][2] - 1), D = C25.slice(1).map((p) => p[0]);
 const avg = (a) => a.reduce((x, y) => x + y, 0) / a.length;
 const sdv = (a) => { const m = avg(a); return Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / (a.length - 1)); };
 const mom = (a, k) => { const m = avg(a), s = sdv(a); return avg(a.map((x) => ((x - m) / s) ** k)); };
@@ -593,11 +594,11 @@ const corrOf = (a, b) => { const ma = avg(a), mb = avg(b); let c = 0, va = 0, vb
 const P = (v, d = 2) => pct(v * 100, d);
 
 // monthly up/down capture
-const mp = Object.values(S.monthly).flatMap((o) => Object.values(o));
+const mp = Object.entries(S.monthly).filter(([y]) => y >= "2025").flatMap(([, o]) => Object.values(o));
 const upM = mp.filter((x) => x.s > 0), dnM = mp.filter((x) => x.s < 0);
 const upCap = avg(upM.map((x) => x.p)) / avg(upM.map((x) => x.s)) * 100, dnCap = avg(dnM.map((x) => x.p)) / avg(dnM.map((x) => x.s)) * 100;
-const dds = C.map((p) => p[3]); const ulcer = Math.sqrt(avg(dds.map((x) => x * x)));
-let spk2 = 0; const sdds = C.map((p) => { spk2 = Math.max(spk2, p[2]); return (p[2] / spk2 - 1) * 100; });
+const dds = C25.map((p) => p[3]); const ulcer = Math.sqrt(avg(dds.map((x) => x * x)));
+let spk2 = 0; const sdds = C25.map((p) => { spk2 = Math.max(spk2, p[2]); return (p[2] / spk2 - 1) * 100; });
 const sulcer = Math.sqrt(avg(sdds.map((x) => x * x)));
 const longest = Math.max(...eps.map((e) => days(e.peak, e.rec || S.asOf)));
 const up = R.filter((x) => x > 0), dn = R.filter((x) => x < 0), sup = SR.filter((x) => x > 0), sdn = SR.filter((x) => x < 0);
@@ -618,7 +619,7 @@ $("profile").innerHTML = [
 ].map(([a, b, c]) => `<tr><td>${a}</td><td class="num">${b}</td><td class="num">${c}</td></tr>`).join("");
 
 // volatility by period
-const periods = [["2024-01-01", "2025-12-31", "2024–25"], ["2026-01-01", "2026-04-30", "Jan–Apr 2026"], ["2026-05-01", "2026-10-18", "May–Oct 2026"], ["2026-10-19", "9999", "Since 19 Oct 2026, full book"]];
+const periods = [["2025-01-01", "2025-12-31", "2025"], ["2026-01-01", "2026-04-30", "Jan–Apr 2026"], ["2026-05-01", "2026-10-18", "May–Oct 2026"], ["2026-10-19", "9999", "Since 19 Oct 2026, full book"]];
 $("regimes").innerHTML = periods.map(([a, b, lab]) => { const r = R.filter((_, i) => D[i] >= a && D[i] <= b); if (r.length < 5) return ""; const tot = r.reduce((x, y) => x * (1 + y), 1) - 1;
   return `<tr><td>${lab}<small style="display:block;color:var(--muted);font-size:12px">${r.length} trading days</small></td><td class="num">${(sdv(r) * 100).toFixed(2)}%</td><td class="num">${(sdv(r) * Math.sqrt(252) * 100).toFixed(1)}%</td><td class="num ${cls(tot)}">${P(tot, 1)}</td></tr>`; }).join("");
 
@@ -639,7 +640,7 @@ function mini(id, dates, series, o = {}) {
 const roll = (n, f) => R.map((_, i) => (i + 1 < n ? null : f(i - n + 1, i + 1)));
 const vol60 = roll(60, (a, b) => sdv(R.slice(a, b)) * Math.sqrt(252) * 100), svol60 = roll(60, (a, b) => sdv(SR.slice(a, b)) * Math.sqrt(252) * 100);
 const cor90 = roll(90, (a, b) => corrOf(R.slice(a, b), SR.slice(a, b)));
-const r12 = C.slice(1).map((p, i) => (i + 1 < 252 ? null : (p[1] / C[i + 1 - 252][1] - 1) * 100)), sr12 = C.slice(1).map((p, i) => (i + 1 < 252 ? null : (p[2] / C[i + 1 - 252][2] - 1) * 100));
+const r12 = C25.slice(1).map((p, i) => (i + 1 < 252 ? null : (p[1] / C25[i + 1 - 252][1] - 1) * 100)), sr12 = C25.slice(1).map((p, i) => (i + 1 < 252 ? null : (p[2] / C25[i + 1 - 252][2] - 1) * 100));
 function hist() {
   const svg = $("hist"); const W = svg.clientWidth || 500, H = 200, L = 6, Rr = 10, T = 8, B = 22, bw = 0.5;
   const lo = -5, hi = 5, nb = (hi - lo) / bw, cnt = Array(nb).fill(0);
