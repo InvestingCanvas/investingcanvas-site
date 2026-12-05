@@ -18,10 +18,16 @@
     gtag("js", new Date()); gtag("config", "G-F0RHJ59K10");
   }
 </script>
-<meta property="og:image" content="https://www.investingcanvas.com/assets/logo.png">
-<meta property="og:image:alt" content="Investing Canvas logo">
+<meta property="og:image" content="https://www.investingcanvas.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Investing Canvas live track record">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@InvestingCanvas">
+<meta name="twitter:image" content="https://www.investingcanvas.com/assets/share.png">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
@@ -115,6 +121,38 @@ svg text{font-family:var(--f-data);font-size:11px;fill:var(--muted)}
 .ph{font-size:17px;font-weight:700;margin:0}
 .pn{font-size:12.5px;color:var(--muted);margin:4px 0 12px}
 svg.mini{display:block;width:100%}
+/* event markers */
+.events{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--soft);display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 20px;font-size:13px;color:var(--muted)}
+.events li{display:flex;gap:9px;align-items:baseline}
+.events b{flex:0 0 20px;height:20px;border-radius:50%;background:var(--ink);color:var(--surface);font:700 11px/20px var(--f-data);text-align:center}
+.events time{color:var(--ink);font-weight:600;margin-right:4px}
+svg .ev circle{fill:var(--ink)} svg .ev text{fill:var(--surface);font:700 10px var(--f-data);text-anchor:middle}
+/* load animation */
+.eqline{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:drawline 1.6s ease-out .15s forwards}
+@keyframes drawline{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce){.eqline{animation:none;stroke-dashoffset:0}}
+/* calendar heatmap */
+.cal{min-width:640px;display:grid;gap:10px}
+.cal-row{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:8px}
+.cal-row span{font:700 12px var(--f-display);color:var(--muted)}
+.cal svg{display:block;width:100%;height:auto}
+.cal rect{rx:1.5px}
+.cal-key{display:flex;align-items:center;gap:4px;justify-content:flex-end;font-size:11.5px;color:var(--muted);margin-top:10px}
+.cal-key i{width:12px;height:12px;border-radius:2px;display:inline-block}
+.cal-key span{margin:0 4px}
+/* strategy contribution + correlation */
+.contrib{display:grid;gap:10px}
+.cb{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:13px}
+.cb .tr{position:relative;height:14px;background:var(--soft);border-radius:4px}
+.cb .tr i{position:absolute;top:0;bottom:0;border-radius:4px}
+.cb .tr .z{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--muted)}
+.cb b{font-family:var(--f-data);font-weight:600;text-align:right}
+@media (max-width:560px){.cb{grid-template-columns:110px minmax(0,1fr) 56px;font-size:12px}}
+.corr{border-collapse:separate;border-spacing:3px;font-size:12px;min-width:460px}
+.corr th{font-size:10.5px;letter-spacing:.04em;text-transform:none;padding:4px;text-align:center;vertical-align:bottom;border:0}
+.corr th:first-child{text-align:left}
+.corr td{text-align:center;padding:8px 4px;border-radius:5px;font-family:var(--f-data);border:0}
+.corr td:first-child{text-align:left;font-family:var(--f-display);font-weight:600;font-size:12px;padding-left:0}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)}
@@ -230,6 +268,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <svg id="eq" role="img" aria-label="Equity curve versus S&P 500"></svg>
       <div class="uw-label">Drawdown from peak</div>
       <svg id="uw" role="img" aria-label="Drawdown chart"></svg>
+      <ol class="events" id="events"></ol>
     </div>
 
     <div class="grid2" style="margin-top:20px">
@@ -242,6 +281,12 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
         <div class="sec-head" style="margin-bottom:8px"><h2 style="font-size:17px">Monthly returns (%)</h2></div>
         <div class="scroll"><table class="heat" id="heat"></table></div>
       </div>
+    </div>
+
+    <div class="panel" style="margin-top:20px">
+      <div class="sec-head" style="margin-bottom:10px"><h2 style="font-size:17px">Every trading day</h2><p>One square per day since January 2024. Hover or tap a square for the day's return</p></div>
+      <div class="scroll"><div id="cal" class="cal"></div></div>
+      <div class="cal-key"><span>Down 2%+</span><i style="background:var(--neg)"></i><i style="background:color-mix(in srgb,var(--neg) 45%,var(--soft))"></i><i style="background:var(--soft)"></i><i style="background:color-mix(in srgb,var(--pos) 45%,var(--soft))"></i><i style="background:var(--pos)"></i><span>Up 2%+</span></div>
     </div>
   </section>
 
@@ -281,6 +326,10 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <div class="strat"><div class="meta"><span>ASX stocks · long</span><span class="chip">Since May 2026</span></div><h3>Trend Following</h3><p>Rides breakouts in Australian stocks and holds them while the trend lasts, cutting losers quickly.</p></div>
       <div class="strat"><div class="meta"><span>ASX stocks · long</span><span class="chip">Since May 2026</span></div><h3>Weekly Momentum</h3><p>Holds the strongest Australian stocks, reviewed once a week.</p></div>
       <div class="strat"><div class="meta"><span>ASX stocks · long</span><span class="chip">Since May 2026</span></div><h3>Weekly Mean Reversion</h3><p>Buys Australian stocks after weekly sell-offs and exits on the recovery.</p></div>
+    </div>
+    <div class="grid-eq" id="sleevewrap" style="margin-top:20px" hidden>
+      <div class="panel"><h3 class="ph">What drove returns</h3><p class="pn" id="contribnote">Each strategy's contribution to the whole book, in percentage points, since all equity strategies went live on 1 May 2026</p><div id="contrib" class="contrib"></div></div>
+      <div class="panel"><h3 class="ph">How the strategies move together</h3><p class="pn">Correlation of live daily returns. Low numbers mean they rarely have bad days at the same time. Futures Trend has only been live since 19 Oct 2026, so its figures rest on few days</p><div class="scroll"><table class="corr" id="corr"></table></div></div>
     </div>
   </section>
 
@@ -385,6 +434,28 @@ const days = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
 const short = (d) => fmtDate(d, { month: "short", year: "numeric" });
 $("dds").innerHTML = eps.sort((a, b) => a.dd - b.dd).slice(0, 5).map((e) => `<div class="dd"><b>${pct(e.dd, 2)}</b><div>${short(e.peak)} → ${short(e.trough)}<small>${e.rec ? `Recovered ${short(e.rec)}, ${days(e.peak, e.rec)} days peak to new high` : `Still recovering, now ${pct(C[C.length - 1][3])}`}</small><div class="bar"><i style="width:${Math.abs(e.dd) / Math.abs(S.maxdd) * 100}%"></i></div></div></div>`).join("");
 
+// events marked on the main chart (figures checked against the live series and SPY)
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const EVENTS = [
+  { d: "2025-03-13", t: "Deepest drawdown bottoms at −13.45%, recovered by August" },
+  { d: "2025-04-08", t: "Tariff crash: S&P 500 −12.1% in four days, portfolio +0.8%" },
+  { d: "2025-09-30", t: "Best month on record: +16.9% (S&P 500 +3.6%)" },
+  { d: "2026-05-01", t: "Australian strategies go live" },
+  { d: "2026-10-19", t: "Futures trend added: all six strategies live" },
+  { d: "2026-11-20", t: "S&P 500 −8.6% in a week, portfolio +0.3%" },
+].filter((e) => e.d <= S.asOf);
+$("events").innerHTML = EVENTS.map((e, k) => `<li><b>${k + 1}</b><span><time datetime="${e.d}">${fmtDate(e.d)}</time>${esc(e.t)}</span></li>`).join("");
+
+// headline numbers count up once on load
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelectorAll(".kpi b").forEach((b) => {
+    const txt = b.textContent, m = txt.match(/^([+−]?)(\d+)\.(\d+)(.*)$/); if (!m) return;
+    const end = parseFloat(m[2] + "." + m[3]), dp = m[3].length, t0 = performance.now(), dur = 1100;
+    const tick = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); b.textContent = m[1] + (end * e).toFixed(dp) + m[4]; if (k < 1) requestAnimationFrame(tick); else b.textContent = txt; };
+    requestAnimationFrame(tick);
+  });
+}
+
 // charts
 const NS = "http://www.w3.org/2000/svg";
 let range = "all";
@@ -417,11 +488,14 @@ function draw() {
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
   svg.innerHTML = `<defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--teal)" stop-opacity=".18"/><stop offset="1" stop-color="var(--teal)" stop-opacity="0"/></linearGradient></defs>${g}
     <path d="${area}" fill="url(#ga)"/><path d="${line(2)}" fill="none" stroke="var(--bench)" stroke-width="1.6"/>
-    <path d="${line(1)}" fill="none" stroke="var(--teal)" stroke-width="2.2"/>
+    <path id="eqp" d="${line(1)}" fill="none" stroke="var(--teal)" stroke-width="2.2"/>
     <circle cx="${xs(data.length - 1)}" cy="${ys(lastP[1])}" r="4" fill="var(--teal)"/>
     <line id="hx" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-dasharray="3 3" opacity="0"/>
     <circle id="hp" r="4" fill="var(--teal)" opacity="0"/><circle id="hs" r="3.5" fill="var(--bench)" opacity="0"/>
-    <rect id="hit" x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent"/>`;
+    <rect id="hit" x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent"/>
+    ${EVENTS.map((e, k) => { const i = data.findIndex((p) => p[0] >= e.d); if (i < 0 || data[0][0] > e.d) return ""; const y = Math.max(T + 10, ys(data[i][1]) - 16);
+      return `<g class="ev"><title>${esc(fmtDate(e.d))}: ${esc(e.t)}</title><line x1="${xs(i)}" x2="${xs(i)}" y1="${y + 8}" y2="${ys(data[i][1])}" stroke="var(--ink)" stroke-width="1" opacity=".5"/><circle cx="${xs(i)}" cy="${y}" r="8.5"/><text x="${xs(i)}" y="${y + 3.5}">${k + 1}</text></g>`; }).join("")}`;
+  if (!window.__drawn) { window.__drawn = true; const pth = svg.querySelector("#eqp"); const len = Math.ceil(pth.getTotalLength()); pth.style.setProperty("--len", len); pth.classList.add("eqline"); }
   // underwater
   const mdd = Math.min(...data.map((p) => p[3]), -1); const lo2 = Math.floor(mdd / 5) * 5;
   const yu = (v) => 4 + (v / lo2) * (UH - 22);
@@ -517,8 +591,37 @@ function drawStats() {
 }
 drawStats(); addEventListener("resize", () => { clearTimeout(window.__st); window.__st = setTimeout(drawStats, 150); });
 
+// calendar heatmap: one row per year, weeks across, Mon-Fri down
+(function calendar() {
+  const byYear = {}; R.forEach((r, i) => { (byYear[D[i].slice(0, 4)] ??= []).push([D[i], r]); });
+  const cs = 11, gap = 2, colour = (r) => { const v = Math.max(-1, Math.min(1, r * 100 / 2)), a = Math.round(18 + Math.abs(v) * 82);
+    return v >= 0 ? `color-mix(in srgb,var(--pos) ${a}%,var(--soft))` : `color-mix(in srgb,var(--neg) ${a}%,var(--soft))`; };
+  $("cal").innerHTML = Object.keys(byYear).map((y) => {
+    const jan1 = new Date(Date.UTC(+y, 0, 1)), off = (jan1.getUTCDay() + 6) % 7;
+    const cells = byYear[y].map(([d, r]) => { const dt = new Date(d + "T00:00:00Z"), dow = (dt.getUTCDay() + 6) % 7; if (dow > 4) return "";
+      const wk = Math.floor(((dt - jan1) / 864e5 + off) / 7);
+      return `<rect x="${wk * (cs + gap)}" y="${dow * (cs + gap)}" width="${cs}" height="${cs}" fill="${colour(r)}"><title>${fmtDate(d)}: ${pct(r * 100, 2)}</title></rect>`; }).join("");
+    return `<div class="cal-row"><span>${y}</span><svg viewBox="0 0 ${53 * (cs + gap)} ${5 * (cs + gap)}" role="img" aria-label="Daily returns in ${y}">${cells}</svg></div>`;
+  }).join("");
+})();
+
+// per-strategy panels (data/sleeves.json, percentages only)
+fetch("data/sleeves.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((sl) => {
+  if (!sl || !sl.sleeves) return;
+  const mx = Math.max(...sl.sleeves.map((s) => Math.abs(s.contrib)), 0.5), neg = Math.min(0, ...sl.sleeves.map((s) => s.contrib));
+  const z = (-neg / (mx - neg || 1)) * 100;
+  $("contrib").innerHTML = [...sl.sleeves].sort((a, b) => b.contrib - a.contrib).map((s) => {
+    const w = Math.abs(s.contrib) / (mx - neg || 1) * 100;
+    return `<div class="cb"><span>${esc(s.name)}${s.from > sl.since ? `<small style="display:block;color:var(--muted);font-size:11px">since ${fmtDate(s.from, { day: "numeric", month: "short" })}</small>` : ""}</span><div class="tr"><i style="left:${s.contrib >= 0 ? z : z - w}%;width:${w}%;background:${s.contrib >= 0 ? "var(--teal)" : "var(--neg)"}"></i><span class="z" style="left:${z}%"></span></div><b class="${cls(s.contrib)}">${sign(s.contrib, 1)}</b></div>`;
+  }).join("") + `<p class="pn" style="margin:6px 0 0">To ${fmtDate(sl.asOf)}. Points add up to roughly the book's return over the period.</p>`;
+  const short2 = (n) => n.replace("Mean Reversion", "Mean Rev.").replace("Following", "Foll.");
+  const cc = (v) => v == null ? "var(--soft)" : v >= 0 ? `color-mix(in srgb,var(--teal) ${Math.round(Math.abs(v) * 85 + 6)}%,var(--soft))` : `color-mix(in srgb,var(--neg) ${Math.round(Math.abs(v) * 85 + 6)}%,var(--soft))`;
+  $("corr").innerHTML = `<thead><tr><th></th>${sl.names.map((n) => `<th>${esc(short2(n))}</th>`).join("")}</tr></thead><tbody>` +
+    sl.corr.map((row, i) => `<tr><td>${esc(short2(sl.names[i]))}</td>${row.map((v, j) => `<td style="background:${i === j ? "transparent" : cc(v)};color:${v != null && Math.abs(v) > .55 && i !== j ? "var(--surface)" : "var(--ink)"}">${i === j ? "–" : v == null ? "n/a" : sign(v, 2)}</td>`).join("")}</tr>`).join("") + "</tbody>";
+  $("sleevewrap").hidden = false;
+}).catch(() => {});
+
 // latest Substack posts (data/posts.json is baked in by the weekly build)
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 fetch("data/posts.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : [])).then((posts) => {
   const ok = posts.filter((p) => /^https:\/\/investingcanvas\.substack\.com\//.test(p.url));
   if (!ok.length) return;
