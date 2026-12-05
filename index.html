@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Investing Canvas | Live Systematic Trading Track Record</title>
-<meta name="description" content="Live, broker-verified track record of a six-strategy systematic portfolio across US stocks, ASX stocks and futures. Updated from Interactive Brokers.">
+<meta name="description" content="Live, broker-verified track record of a six-strategy systematic portfolio across stocks and futures. Updated from Interactive Brokers.">
 <meta property="og:title" content="Investing Canvas | Live Systematic Trading Track Record">
 <meta property="og:description" content="Six rules-based strategies. One real-money track record since January 2024.">
 <meta property="og:type" content="website">
@@ -233,22 +233,22 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <header><div class="wrap">
   <a class="brand" href="#top" aria-label="Investing Canvas home"><img class="logo-light" src="assets/logo.png" alt="Investing Canvas" width="88" height="40"><img class="logo-dark" src="assets/logo-white.png" alt="" width="88" height="40"></a>
   <nav aria-label="Sections"><a href="#performance">Performance</a><a href="#risk">Risk</a><a href="#stats">Statistics</a><a href="#strategies">Strategies</a><a href="#process">Process</a><a href="#updates">Updates</a><a href="#contact">Contact</a></nav>
-  <span class="live" title="Updated automatically after every US trading day"><i></i>Data to <span id="asof"></span></span>
+  <span class="live" title="Updated automatically after every trading day"><i></i>Data to <span id="asof"></span></span>
 </div></header>
 
 <main class="wrap" id="top">
   <div class="hero">
     <div class="eyebrow">Live systematic multi-strategy book</div>
     <h1>Six rules-based strategies. One real-money track record.</h1>
-    <p class="lede">A fully systematic long/short portfolio trading US stocks, Australian stocks and 51 futures markets. Every figure on this page comes from live Interactive Brokers accounts, net of all costs, since January 2024. Nothing here is backtested.</p>
+    <p class="lede">A fully systematic long/short portfolio trading stocks and 51 futures markets. Every figure on this page comes from live Interactive Brokers accounts, net of all costs, since January 2024. Nothing here is backtested.</p>
     <div class="kpis" id="kpis"></div>
-    <p class="kpi-note">Headline figures start on 1 Jan 2025, the first full year with the core system running. 2024 was the build-out year: fewer strategies on a much smaller account. The complete record from 2 Jan 2024 is in the chart, tables and statistics below. Returns to <span id="asof2"></span>, updated automatically after every US trading day.</p>
+    <p class="kpi-note">Headline figures start on 1 Jan 2025, the first full year with the core system running. 2024 was the build-out year: fewer strategies on a much smaller account. The complete record from 2 Jan 2024 is in the chart, tables and statistics below. Returns to <span id="asof2"></span>, updated automatically after every trading day.</p>
     <dl class="facts">
       <div class="fact"><dt>Inception</dt><dd>2 Jan 2024</dd></div>
       <div class="fact"><dt>Base currency</dt><dd>GBP</dd></div>
       <div class="fact"><dt>Broker</dt><dd>Interactive Brokers</dd></div>
       <div class="fact"><dt>Strategies</dt><dd>6, fully automated</dd></div>
-      <div class="fact"><dt>Markets</dt><dd>US · ASX · Futures</dd></div>
+      <div class="fact"><dt>Markets</dt><dd>Stocks · Futures</dd></div>
       <div class="fact"><dt>Return basis</dt><dd>TWR, net of costs</dd></div>
     </dl>
     <div class="proto"><b>Preview.</b> Figures are being reconciled with IBKR PortfolioAnalyst before this site goes live.</div>
@@ -286,7 +286,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     </div>
 
     <div class="panel" style="margin-top:20px">
-      <div class="sec-head" style="margin-bottom:10px"><h2 style="font-size:17px">Every trading day</h2><p>One square per day since January 2024. Hover or tap a square for the day's return</p></div>
+      <div class="sec-head" style="margin-bottom:10px"><h2 style="font-size:17px">Every trading day</h2><p>One square per day since January 2025. Hover or tap a square for the day's return</p></div>
       <div class="scroll"><div id="cal" class="cal"></div></div>
       <div class="cal-key"><span>Down 2%+</span><i style="background:var(--neg)"></i><i style="background:color-mix(in srgb,var(--neg) 45%,var(--soft))"></i><i style="background:var(--soft)"></i><i style="background:color-mix(in srgb,var(--pos) 45%,var(--soft))"></i><i style="background:var(--pos)"></i><span>Up 2%+</span></div>
     </div>
@@ -320,14 +320,14 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   </section>
 
   <section id="strategies">
-    <div class="sec-head"><h2>Strategies</h2><p>Different markets, different styles, so they tend to struggle at different times</p></div>
+    <div class="sec-head"><h2>Strategies</h2><p>Different styles and holding periods, so they tend to struggle at different times</p></div>
     <div class="strats">
-      <div class="strat"><div class="meta"><span>US stocks · long</span><span class="chip core">Since Jan 2024</span></div><h3>Fast Mean Reversion</h3><p>Buys large US companies after sharp short-term drops and sells into the first rebound. Short holding periods, many trades.</p></div>
-      <div class="strat"><div class="meta"><span>US stocks · long</span><span class="chip">Since Sep 2025</span></div><h3>Fast Momentum</h3><p>Holds the strongest US stocks and steps aside to cash when the broad market trend turns down.</p></div>
+      <div class="strat"><div class="meta"><span>Stocks · long</span><span class="chip core">Since Jan 2024</span></div><h3>Fast Mean Reversion</h3><p>Buys large companies after sharp short-term drops and sells into the first rebound. Short holding periods, many trades.</p></div>
+      <div class="strat"><div class="meta"><span>Stocks · long</span><span class="chip">Since Sep 2025</span></div><h3>Fast Momentum</h3><p>Holds the strongest stocks and steps aside to cash when the broad market trend turns down.</p></div>
       <div class="strat"><div class="meta"><span>Futures · long/short</span><span class="chip">Since Oct 2026</span></div><h3>Futures Trend</h3><p>Follows trends across 51 futures markets: equity indices, rates, currencies, metals, energy and agriculture. Built to make money when stocks fall hard.</p></div>
-      <div class="strat"><div class="meta"><span>ASX stocks · long</span><span class="chip">Since May 2026</span></div><h3>Trend Following</h3><p>Rides breakouts in Australian stocks and holds them while the trend lasts, cutting losers quickly.</p></div>
-      <div class="strat"><div class="meta"><span>ASX stocks · long</span><span class="chip">Since May 2026</span></div><h3>Weekly Momentum</h3><p>Holds the strongest Australian stocks, reviewed once a week.</p></div>
-      <div class="strat"><div class="meta"><span>ASX stocks · long</span><span class="chip">Since May 2026</span></div><h3>Weekly Mean Reversion</h3><p>Buys Australian stocks after weekly sell-offs and exits on the recovery.</p></div>
+      <div class="strat"><div class="meta"><span>Stocks · long</span><span class="chip">Since May 2026</span></div><h3>Trend Following</h3><p>Rides breakouts in stocks and holds them while the trend lasts, cutting losers quickly.</p></div>
+      <div class="strat"><div class="meta"><span>Stocks · long</span><span class="chip">Since May 2026</span></div><h3>Weekly Momentum</h3><p>Holds the strongest stocks in its universe, reviewed once a week.</p></div>
+      <div class="strat"><div class="meta"><span>Stocks · long</span><span class="chip">Since May 2026</span></div><h3>Weekly Mean Reversion</h3><p>Buys stocks after weekly sell-offs and exits on the recovery.</p></div>
     </div>
     <div class="grid-eq" id="sleevewrap" style="margin-top:20px" hidden>
       <div class="panel"><h3 class="ph">What drove returns</h3><p class="pn" id="contribnote">Each strategy's contribution to the whole book, in percentage points, since all equity strategies went live on 1 May 2026</p><div id="contrib" class="contrib"></div></div>
@@ -339,7 +339,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     <div class="sec-head"><h2>How it's run</h2><p>The rules, not the parameters</p></div>
     <div class="principles">
       <div class="pr"><h3>Fully systematic</h3><p>Every entry, exit and position size comes from code. Orders are generated each day and placed automatically. There are no discretionary overrides.</p></div>
-      <div class="pr"><h3>Diversified by design</h3><p>Mean reversion, momentum and trend, across three markets and both directions. The futures book has been the offset when equities sell off.</p></div>
+      <div class="pr"><h3>Diversified by design</h3><p>Mean reversion, momentum and trend, across stocks and futures, long and short. The futures book has been the offset when equities sell off.</p></div>
       <div class="pr"><h3>Risk-based sizing</h3><p>Positions are sized by volatility, with caps per position, per strategy and per market, so no single trade or sleeve can dominate the book.</p></div>
       <div class="pr"><h3>Checked every day</h3><p>Live fills are reconciled against the model every day and any gaps are fixed the same day. Every strategy was tested over many years of history before it ran with real money.</p></div>
     </div>
@@ -443,7 +443,7 @@ const EVENTS = [
   { d: "2025-03-13", t: "Deepest drawdown bottoms at −13.45%, recovered by August" },
   { d: "2025-04-08", t: "Tariff crash: S&P 500 −12.1% in four days, portfolio +0.8%" },
   { d: "2025-09-30", t: "Best month on record: +16.9% (S&P 500 +3.6%)" },
-  { d: "2026-05-01", t: "Australian strategies go live" },
+  { d: "2026-05-01", t: "Three more stock strategies go live" },
   { d: "2026-10-19", t: "Futures trend added: all six strategies live" },
   { d: "2026-11-20", t: "S&P 500 −8.6% in a week, portfolio +0.3%" },
 ].filter((e) => e.d <= S.asOf);
@@ -600,7 +600,7 @@ drawStats(); addEventListener("resize", () => { clearTimeout(window.__st); windo
   const byYear = {}; R.forEach((r, i) => { (byYear[D[i].slice(0, 4)] ??= []).push([D[i], r]); });
   const cs = 11, gap = 2, colour = (r) => { const v = Math.max(-1, Math.min(1, r * 100 / 2)), a = Math.round(18 + Math.abs(v) * 82);
     return v >= 0 ? `color-mix(in srgb,var(--pos) ${a}%,var(--soft))` : `color-mix(in srgb,var(--neg) ${a}%,var(--soft))`; };
-  $("cal").innerHTML = Object.keys(byYear).map((y) => {
+  $("cal").innerHTML = Object.keys(byYear).filter((y) => y >= "2025").map((y) => {
     const jan1 = new Date(Date.UTC(+y, 0, 1)), off = (jan1.getUTCDay() + 6) % 7;
     const cells = byYear[y].map(([d, r]) => { const dt = new Date(d + "T00:00:00Z"), dow = (dt.getUTCDay() + 6) % 7; if (dow > 4) return "";
       const wk = Math.floor(((dt - jan1) / 864e5 + off) / 7);
@@ -629,7 +629,7 @@ fetch("data/sleeves.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() :
 fetch("data/posts.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : [])).then((posts) => {
   const ok = posts.filter((p) => /^https:\/\/investingcanvas\.substack\.com\//.test(p.url));
   if (!ok.length) return;
-  $("posts").innerHTML = ok.map((p) => `<a class="post" href="${esc(p.url)}" target="_blank" rel="noopener">${p.image && /^https:\/\//.test(p.image) ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : ""}<div><time datetime="${esc(p.date)}">${fmtDate(p.date)}</time><h3>${esc(p.title)}</h3><p>${esc(p.blurb)}</p></div></a>`).join("");
+  $("posts").innerHTML = ok.map((p) => `<a class="post" href="${esc(p.url)}" target="_blank" rel="noopener">${p.image && /^https:\/\//.test(p.image) ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : ""}<div><time datetime="${esc(p.date)}">${fmtDate(p.date)}</time><h3>${esc(p.title)}</h3></div></a>`).join("");
   $("updates").hidden = false;
 }).catch(() => {});
 })();
