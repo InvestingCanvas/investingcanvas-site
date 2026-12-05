@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Investing Canvas | Live Systematic Trading Track Record</title>
-<meta name="description" content="Live, broker-verified track record of a six-strategy systematic portfolio across stocks and futures. Updated from Interactive Brokers.">
+<meta name="description" content="Live, broker-verified track record of a multi-strategy systematic portfolio across stocks and futures. Updated from Interactive Brokers.">
 <meta property="og:title" content="Investing Canvas | Live Systematic Trading Track Record">
-<meta property="og:description" content="Six rules-based strategies. One real-money track record since January 2024.">
+<meta property="og:description" content="Rules-based, multi-strategy. One real-money track record since January 2024.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.investingcanvas.com/">
 <meta name="theme-color" content="#155b69">
@@ -270,7 +270,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
    <div class="hero-grid">
     <div class="hero-copy">
     <div class="eyebrow">Live systematic multi-strategy book</div>
-    <h1>Six rules-based strategies. One real-money track record.</h1>
+    <h1>Rules-based strategies. One real-money track record.</h1>
     <p class="lede">A fully systematic long/short portfolio trading stocks and 51 futures markets. Every figure on this page comes from live Interactive Brokers accounts, net of all costs, since January 2024. Nothing here is backtested.</p>
     </div>
     <aside class="livecard" aria-label="Live book summary">
@@ -278,7 +278,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <div class="lc-big"><span class="lc-title">Growth of 100 since Jan 2025</span><span class="lc-leg"><i style="background:var(--teal)"></i>Portfolio <em id="lcbig"></em><i style="background:var(--bench)"></i>S&amp;P 500 <em id="lcspy"></em></span></div>
       <svg id="lcspark" role="img" aria-label="Portfolio since January 2025 versus the S&P 500"></svg>
       <div class="lc-stats" id="lcstats"></div>
-      <div class="lc-strats"><span class="lc-lab">6 strategies live</span><div id="lcdots"></div></div>
+      <div class="lc-strats"><span class="lc-lab">Multi-strategy, all live</span><div id="lcdots"></div></div>
     </aside>
    </div>
     <div class="kpis" id="kpis"></div>
@@ -287,7 +287,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <div class="fact"><dt>Inception</dt><dd>2 Jan 2024</dd></div>
       <div class="fact"><dt>Base currency</dt><dd>GBP</dd></div>
       <div class="fact"><dt>Broker</dt><dd>Interactive Brokers</dd></div>
-      <div class="fact"><dt>Strategies</dt><dd>6, fully automated</dd></div>
+      <div class="fact"><dt>Strategies</dt><dd>Multi-strategy, fully automated</dd></div>
       <div class="fact"><dt>Markets</dt><dd>Stocks · Futures</dd></div>
       <div class="fact"><dt>Return basis</dt><dd>TWR, net of costs</dd></div>
     </dl>
@@ -317,7 +317,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <div class="panel">
         <div class="sec-head" style="margin-bottom:8px"><h2 style="font-size:17px">Calendar years</h2></div>
         <table><thead><tr><th>Year</th><th>Portfolio</th><th>S&amp;P 500</th><th>Excess</th></tr></thead><tbody id="years"></tbody></table>
-        <p style="font-family:var(--f-text);font-size:14px;color:var(--muted);margin:14px 0 0">2024 was the build-out year: fewer strategies on a much smaller account. 2025 was the first full year with the core system running. The full six-strategy book has been live since October 2026.</p>
+        <p style="font-family:var(--f-text);font-size:14px;color:var(--muted);margin:14px 0 0">2024 was the build-out year: fewer strategies on a much smaller account. 2025 was the first full year with the core system running. The full multi-strategy book, including futures, has been live since October 2026.</p>
       </div>
       <div class="panel">
         <div class="sec-head" style="margin-bottom:8px"><h2 style="font-size:17px">Monthly returns (%)</h2></div>
@@ -402,7 +402,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   </section>
 
   <div class="notes">
-    <p><b>Methodology.</b> Returns are time-weighted, in GBP, from the daily net asset values of six Interactive Brokers accounts combined. Deposits and withdrawals are removed. Figures are net of commissions and financing costs. The S&amp;P 500 comparison uses SPY total return in USD and is shown for context only. It is not the portfolio's benchmark.</p>
+    <p><b>Methodology.</b> Returns are time-weighted, in GBP, from the daily net asset values of all its Interactive Brokers accounts combined. Deposits and withdrawals are removed. Figures are net of commissions and financing costs. The S&amp;P 500 comparison uses SPY total return in USD and is shown for context only. It is not the portfolio's benchmark.</p>
     <p><b>Important.</b> Past performance does not guarantee future results. This page is information about a personal trading account, not an offer to manage money or a solicitation of any kind, and nothing here is investment advice.</p>
   </div>
 </main>
@@ -505,7 +505,7 @@ const EVENTS = [
   { d: "2025-04-08", t: "Tariff crash: S&P 500 −12.1% in four days, portfolio +0.8%" },
   { d: "2025-09-30", t: "Best month on record: +16.9% (S&P 500 +3.6%)" },
   { d: "2026-05-01", t: "Three more stock strategies go live" },
-  { d: "2026-10-19", t: "Futures trend added: all six strategies live" },
+  { d: "2026-10-19", t: "Futures trend added: full multi-strategy book live" },
   { d: "2026-11-20", t: "S&P 500 −8.6% in a week, portfolio +0.3%" },
 ].filter((e) => e.d <= S.asOf);
 $("events").innerHTML = EVENTS.map((e, k) => `<li><b>${k + 1}</b><span><time datetime="${e.d}">${fmtDate(e.d)}</time>${esc(e.t)}</span></li>`).join("");
@@ -616,7 +616,7 @@ $("profile").innerHTML = [
 ].map(([a, b, c]) => `<tr><td>${a}</td><td class="num">${b}</td><td class="num">${c}</td></tr>`).join("");
 
 // volatility by period
-const periods = [["2024-01-01", "2025-12-31", "2024–25"], ["2026-01-01", "2026-04-30", "Jan–Apr 2026"], ["2026-05-01", "2026-10-18", "May–Oct 2026"], ["2026-10-19", "9999", "Since 19 Oct 2026, all six strategies"]];
+const periods = [["2024-01-01", "2025-12-31", "2024–25"], ["2026-01-01", "2026-04-30", "Jan–Apr 2026"], ["2026-05-01", "2026-10-18", "May–Oct 2026"], ["2026-10-19", "9999", "Since 19 Oct 2026, full book"]];
 $("regimes").innerHTML = periods.map(([a, b, lab]) => { const r = R.filter((_, i) => D[i] >= a && D[i] <= b); if (r.length < 5) return ""; const tot = r.reduce((x, y) => x * (1 + y), 1) - 1;
   return `<tr><td>${lab}<small style="display:block;color:var(--muted);font-size:12px">${r.length} trading days</small></td><td class="num">${(sdv(r) * 100).toFixed(2)}%</td><td class="num">${(sdv(r) * Math.sqrt(252) * 100).toFixed(1)}%</td><td class="num ${cls(tot)}">${P(tot, 1)}</td></tr>`; }).join("");
 
