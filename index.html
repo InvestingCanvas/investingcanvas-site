@@ -199,7 +199,12 @@ tr:last-child td{border-bottom:none}
 .heat th{text-align:center;padding:8px 4px}
 .heat td:first-child,.heat th:first-child{text-align:left;font-weight:700;font-family:var(--f-display)}
 .heat td.c{border-radius:5px;border:2px solid var(--surface)}
-.heat td.yr{font-weight:600;border-left:1px solid var(--line)}
+.heat{min-width:760px}
+.heat td.yr{font-weight:600;background:var(--soft);border:2px solid var(--surface);border-radius:5px}
+.heat td.yr.sp{color:var(--muted);font-weight:500}
+.heat th.yh{color:var(--ink)}
+.heat td:first-child small{display:block;font:600 10px var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:1px}
+.heat-note{font-size:12.5px;color:var(--muted);margin:12px 0 0;max-width:90ch;line-height:1.5}
 
 /* risk */
 .risk td:nth-child(2){font-weight:600}
@@ -318,15 +323,11 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <ol class="events" id="events"></ol>
     </div>
 
-    <div class="grid2" style="margin-top:20px">
+    <div style="margin-top:20px">
       <div class="panel">
-        <div class="sec-head" style="margin-bottom:8px"><h2 style="font-size:17px">Calendar years</h2></div>
-        <table><thead><tr><th>Year</th><th>Portfolio</th><th>S&amp;P 500</th><th>Excess</th></tr></thead><tbody id="years"></tbody></table>
-        <p style="font-family:var(--f-text);font-size:14px;color:var(--muted);margin:14px 0 0">2024 was the build-out year: fewer strategies on a much smaller account. 2025 was the first full year with the core system running. The full multi-strategy book, including futures, has been live since October 2026.</p>
-      </div>
-      <div class="panel">
-        <div class="sec-head" style="margin-bottom:8px"><h2 style="font-size:17px">Monthly returns (%)</h2></div>
+        <div class="sec-head" style="margin-bottom:8px"><h2 style="font-size:17px">Monthly and calendar-year returns (%)</h2><p>Portfolio by month, with each year against the S&amp;P 500</p></div>
         <div class="scroll"><table class="heat" id="heat"></table></div>
+        <p class="heat-note">2024 was the build-out year: fewer strategies on a much smaller account. 2025 was the first full year with the core system running, and the full multi-strategy book, including futures, has been live since October 2026.</p>
       </div>
     </div>
 
@@ -367,12 +368,12 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   <section id="strategies">
     <div class="sec-head"><h2>Strategies</h2><p>Different styles and holding periods, so they tend to struggle at different times</p></div>
     <div class="strats">
-      <div class="strat"><div class="meta"><span>Individual global equities · long</span><span class="chip core">Since Jan 2024</span></div><h3>Fast Mean Reversion</h3><p>Buys large companies after sharp short-term drops and sells into the first rebound. Short holding periods, many trades.</p></div>
-      <div class="strat"><div class="meta"><span>Individual global equities · long</span><span class="chip">Since Sep 2025</span></div><h3>Fast Momentum</h3><p>Holds the strongest stocks and steps aside to cash when the broad market trend turns down.</p></div>
-      <div class="strat"><div class="meta"><span>Futures · long/short</span><span class="chip">Since Oct 2026</span></div><h3>Futures Trend</h3><p>Follows trends across 51 futures markets: equity indices, rates, currencies, metals, energy and agriculture. Built to make money when stocks fall hard.</p></div>
-      <div class="strat"><div class="meta"><span>Individual global equities · long</span><span class="chip">Since May 2026</span></div><h3>Trend Following</h3><p>Rides breakouts in stocks and holds them while the trend lasts, cutting losers quickly.</p></div>
-      <div class="strat"><div class="meta"><span>Individual global equities · long</span><span class="chip">Since May 2026</span></div><h3>Weekly Momentum</h3><p>Holds the strongest stocks in its universe, reviewed once a week.</p></div>
-      <div class="strat"><div class="meta"><span>Individual global equities · long</span><span class="chip">Since May 2026</span></div><h3>Weekly Mean Reversion</h3><p>Buys stocks after weekly sell-offs and exits on the recovery.</p></div>
+      <div class="strat"><div class="meta"><span>Individual global equities · long</span></div><h3>Fast Mean Reversion</h3><p>Buys large companies after sharp short-term drops and sells into the first rebound. Short holding periods, many trades.</p></div>
+      <div class="strat"><div class="meta"><span>Individual global equities · long</span></div><h3>Fast Momentum</h3><p>Holds the strongest stocks and steps aside to cash when the broad market trend turns down.</p></div>
+      <div class="strat"><div class="meta"><span>Futures · long/short</span></div><h3>Futures Trend</h3><p>Follows trends across 51 futures markets: equity indices, rates, currencies, metals, energy and agriculture. Built to make money when stocks fall hard.</p></div>
+      <div class="strat"><div class="meta"><span>Individual global equities · long</span></div><h3>Trend Following</h3><p>Rides breakouts in stocks and holds them while the trend lasts, cutting losers quickly.</p></div>
+      <div class="strat"><div class="meta"><span>Individual global equities · long</span></div><h3>Weekly Momentum</h3><p>Holds the strongest stocks in its universe, reviewed once a week.</p></div>
+      <div class="strat"><div class="meta"><span>Individual global equities · long</span></div><h3>Weekly Mean Reversion</h3><p>Buys stocks after weekly sell-offs and exits on the recovery.</p></div>
     </div>
     <div class="grid-eq" id="sleevewrap" style="margin-top:20px" hidden>
       <div class="panel"><h3 class="ph">What drove returns</h3><p class="pn" id="contribnote">Each strategy's contribution to the whole book, in percentage points, since all equity strategies went live on 1 May 2026</p><div id="contrib" class="contrib"></div></div>
@@ -447,18 +448,13 @@ $("kpis").innerHTML = [
   [pct(S.maxdd, 2), "Max drawdown, all live", `S&P 500 ${pct(S.spyMaxdd)}`, -1],
 ].map(([b, s, m, v]) => `<div class="kpi"><b class="${v >= 0 ? "" : "neg"}">${b}</b><span>${s}</span><small>${m}</small></div>`).join("");
 
-// years
-$("years").innerHTML = Object.entries(S.yearly).map(([y, o]) => {
-  const tag = y === "2026" ? '<span class="tag">YTD</span>' : y === "2024" ? '<span class="tag" style="color:var(--muted)">Build-out</span>' : "";
-  return `<tr><td>${y}${tag}</td><td class="num ${cls(o.p)}">${pct(o.p)}</td><td class="num">${pct(o.s)}</td><td class="num ${cls(o.p - o.s)}">${sign(o.p - o.s)}</td></tr>`;
-}).join("");
-
 // heatmap
 const M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const maxAbsM = Math.max(...Object.values(S.monthly).flatMap((o) => Object.values(o).map((x) => Math.abs(x.p))));
 const shade = (v) => { const a = Math.min(1, Math.abs(v) / 10) * 0.85 + 0.08; return v >= 0 ? `color-mix(in srgb, var(--pos) ${Math.round(a * 100)}%, transparent)` : `color-mix(in srgb, var(--neg) ${Math.round(a * 100)}%, transparent)`; };
-$("heat").innerHTML = `<thead><tr><th>Year</th>${M.map((m) => `<th>${m}</th>`).join("")}<th>Year</th></tr></thead><tbody>` +
-  Object.keys(S.monthly).map((y) => `<tr><td>${y}</td>${M.map((_, i) => { const x = S.monthly[y][i + 1]; if (!x) return "<td></td>"; const strong = Math.abs(x.p) > 5; return `<td class="c num" title="${M[i]} ${y}: ${pct(x.p, 2)} (S&P ${pct(x.s, 1)})" style="background:${shade(x.p)};color:${strong ? "var(--surface)" : "var(--ink)"}">${sign(x.p)}</td>`; }).join("")}<td class="num yr ${cls(S.yearly[y].p)}">${sign(S.yearly[y].p)}</td></tr>`).join("") + "</tbody>";
+$("heat").innerHTML = `<thead><tr><th></th>${M.map((m) => `<th>${m}</th>`).join("")}<th class="yh">Year</th><th class="yh">S&amp;P 500</th><th class="yh">Excess</th></tr></thead><tbody>` +
+  Object.keys(S.monthly).map((y) => { const yr = S.yearly[y], lab = y === S.asOf.slice(0, 4) ? "YTD" : y === "2024" ? "build-out" : "";
+    return `<tr><td>${y}${lab ? `<small>${lab}</small>` : ""}</td>${M.map((_, i) => { const x = S.monthly[y][i + 1]; if (!x) return "<td></td>"; const strong = Math.abs(x.p) > 5; return `<td class="c num" title="${M[i]} ${y}: ${pct(x.p, 2)} (S&P ${pct(x.s, 1)})" style="background:${shade(x.p)};color:${strong ? "var(--surface)" : "var(--ink)"}">${sign(x.p)}</td>`; }).join("")}<td class="num yr ${cls(yr.p)}">${sign(yr.p)}</td><td class="num yr sp">${sign(yr.s)}</td><td class="num yr ${cls(yr.p - yr.s)}">${sign(yr.p - yr.s)}</td></tr>`; }).join("") + "</tbody>";
 
 // risk table
 const posM = (S.winMonths / S.nMonths * 100);
