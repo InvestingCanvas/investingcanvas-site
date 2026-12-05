@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Investing Canvas | Live Systematic Trading Track Record</title>
+<meta name="description" content="Live, broker-verified track record of a six-strategy systematic portfolio across US stocks, ASX stocks and futures. Updated from Interactive Brokers.">
+<meta property="og:title" content="Investing Canvas | Live Systematic Trading Track Record">
+<meta property="og:description" content="Six rules-based strategies. One real-money track record since January 2024.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.investingcanvas.com/">
+<meta name="theme-color" content="#155b69">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23155b69'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-size='13' font-weight='800' fill='white' text-anchor='middle'%3EIC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: a fund tear-sheet. Sticky masthead, a facts strip, then performance > risk > strategies > process > notes, one column with data-dense grids. */
+:root{
+  --bg:#f3f6f6; --surface:#ffffff; --ink:#0f2b33; --muted:#5c6e74; --line:#dbe3e5; --soft:#e8eef0;
+  --teal:#155b69; --teal-2:#1f7f8f; --bench:#9aa8ad; --pos:#0f766e; --neg:#b8413a; --amber:#b5640f;
+  --pos-bg:rgba(15,118,110,.14); --neg-bg:rgba(184,65,58,.14);
+  --f-display:'Montserrat',system-ui,sans-serif; --f-text:'Source Serif 4',Georgia,serif; --f-data:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c1a1f; --surface:#122329; --ink:#e4eef0; --muted:#93a6ab; --line:#22383f; --soft:#182d34;
+  --teal:#4fb3c2; --teal-2:#7fd0dc; --bench:#5f7378; --pos:#3fc3a8; --neg:#ef7d72; --amber:#e9a14f;
+  --pos-bg:rgba(63,195,168,.16); --neg-bg:rgba(239,125,114,.16); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1a1f; --surface:#122329; --ink:#e4eef0; --muted:#93a6ab; --line:#22383f; --soft:#182d34;
+  --teal:#4fb3c2; --teal-2:#7fd0dc; --bench:#5f7378; --pos:#3fc3a8; --neg:#ef7d72; --amber:#e9a14f;
+  --pos-bg:rgba(63,195,168,.16); --neg-bg:rgba(239,125,114,.16); color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+body{margin:0;-webkit-text-size-adjust:100%}
+img{max-width:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-display);font-size:15px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.num{font-family:var(--f-data);font-variant-numeric:tabular-nums}
+.pos{color:var(--pos)} .neg{color:var(--neg)}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+/* masthead */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;font-size:17px;color:var(--ink);text-decoration:none}
+.mark{width:28px;height:28px;border-radius:7px;background:var(--teal);display:grid;place-items:center;color:var(--surface);font-size:13px;font-weight:800}
+nav{display:flex;gap:22px;font-size:13px;font-weight:600}
+nav a{color:var(--muted);text-decoration:none} nav a:hover{color:var(--ink)}
+.live{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--pos);box-shadow:0 0 0 3px var(--pos-bg)}
+@media (max-width:820px){nav{display:none}}
+
+/* hero */
+.hero{padding-block:56px 28px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.025em;font-weight:800;margin:14px 0 0;max-width:17ch;text-wrap:balance}
+.lede{font-family:var(--f-text);font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:60ch;margin:18px 0 0;line-height:1.55}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);margin-top:40px;border-top:2px solid var(--ink)}
+.kpi{padding:18px 18px 4px 0}
+.kpi + .kpi{padding-left:18px;border-left:1px solid var(--line)}
+.kpi b{display:block;font-family:var(--f-data);font-size:clamp(24px,3vw,34px);font-weight:600;letter-spacing:-.02em}
+.kpi span{display:block;font-size:13px;font-weight:600;margin-top:4px}
+.kpi small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+@media (max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)} .kpi{padding:16px 0 12px!important;border-left:none!important;border-bottom:1px solid var(--line)} .kpi:nth-child(even){padding-left:16px!important;border-left:1px solid var(--line)!important}}
+
+/* facts strip */
+.facts{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.fact{padding:14px 16px;min-width:0}
+.fact + .fact{border-left:1px solid var(--line)}
+.fact dt{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.fact dd{margin:4px 0 0;font-size:14px;font-weight:600}
+@media (max-width:820px){.facts{grid-template-columns:repeat(2,1fr)} .fact{border-left:none!important;border-top:1px solid var(--line)} .fact:nth-child(-n+2){border-top:none} .fact:nth-child(even){border-left:1px solid var(--line)!important}}
+
+section{padding-block:44px 8px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+h2{font-size:24px;font-weight:800;letter-spacing:-.015em;margin:0}
+.sec-head p{margin:0;font-size:13px;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+
+/* chart */
+.chart-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.legend{display:flex;gap:18px;font-size:13px;font-weight:600;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{width:18px;height:3px;border-radius:2px;display:inline-block}
+.seg{display:flex;background:var(--soft);border-radius:9px;padding:3px}
+.seg button{font:600 12px var(--f-display);border:0;background:transparent;color:var(--muted);padding:6px 12px;border-radius:7px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.readout{font-size:13px;color:var(--muted);min-height:20px;margin-bottom:6px}
+.readout b{color:var(--ink);font-weight:600}
+svg text{font-family:var(--f-data);font-size:11px;fill:var(--muted)}
+#eq,#uw{display:block;width:100%}
+.uw-label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+
+/* tables */
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px}
+@media (max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td{padding:10px;border-bottom:1px solid var(--soft);text-align:right}
+td.num{font-size:14px}
+tr:last-child td{border-bottom:none}
+.tag{font:600 10px var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--amber);border:1px solid currentColor;border-radius:5px;padding:1px 5px;margin-left:6px;vertical-align:2px}
+.heat td{padding:7px 3px;font-size:11.5px;text-align:center;min-width:38px}
+.heat th{text-align:center;padding:8px 4px}
+.heat td:first-child,.heat th:first-child{text-align:left;font-weight:700;font-family:var(--f-display)}
+.heat td.c{border-radius:5px;border:2px solid var(--surface)}
+.heat td.yr{font-weight:600;border-left:1px solid var(--line)}
+
+/* risk */
+.risk td:nth-child(2){font-weight:600}
+.dd-list{display:grid;gap:10px}
+.dd{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;font-size:13px}
+.dd b{font-family:var(--f-data);font-weight:600;color:var(--neg)}
+.dd small{color:var(--muted);display:block}
+.dd .bar{height:6px;border-radius:3px;background:var(--neg-bg);margin-top:5px;overflow:hidden}
+.dd .bar i{display:block;height:100%;background:var(--neg)}
+
+/* strategies */
+.strats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.strats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.strats{grid-template-columns:minmax(0,1fr)}}
+.strat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.strat .meta{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.strat h3{font-size:17px;margin:10px 0 6px;font-weight:700}
+.strat p{font-family:var(--f-text);font-size:15px;color:var(--muted);margin:0;line-height:1.5}
+.chip{font:600 11px var(--f-display);letter-spacing:.04em;text-transform:none;padding:2px 8px;border-radius:20px;background:var(--soft);color:var(--ink)}
+.chip.core{background:var(--teal);color:var(--surface)}
+
+/* process */
+.principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+@media (max-width:760px){.principles{grid-template-columns:minmax(0,1fr)}}
+.pr{padding:16px 0;border-top:1px solid var(--line)}
+.pr h3{font-size:15px;margin:0 0 4px;font-weight:700}
+.pr p{font-family:var(--f-text);font-size:16px;color:var(--muted);margin:0;max-width:60ch}
+
+/* contact + notes */
+.cta{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--teal);color:#fff;border-radius:16px;padding:32px}
+.cta h2{color:#fff} .cta p{font-family:var(--f-text);font-size:17px;opacity:.88;margin:10px 0 0;max-width:52ch}
+.cta .links{display:grid;gap:10px}
+.cta a{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:13px 16px;border:1px solid rgba(255,255,255,.35);border-radius:10px}
+.cta a:hover{background:rgba(255,255,255,.1)}
+:root[data-theme="dark"] .cta, :root:not([data-theme="light"]) .cta{color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cta{background:#164b56}}
+:root[data-theme="dark"] .cta{background:#164b56}
+@media (max-width:760px){.cta{grid-template-columns:minmax(0,1fr);padding:24px}}
+.notes{font-size:12.5px;color:var(--muted);line-height:1.6;padding-block:32px 48px;max-width:90ch}
+.notes p{margin:0 0 8px}
+.proto{background:var(--soft);border:1px dashed var(--amber);color:var(--ink);border-radius:10px;padding:10px 14px;font-size:13px;margin-top:22px}
+.proto b{color:var(--amber)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#top"><span class="mark">IC</span>Investing Canvas</a>
+  <nav aria-label="Sections"><a href="#performance">Performance</a><a href="#risk">Risk</a><a href="#strategies">Strategies</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+  <span class="live"><i></i>Updated <span id="asof"></span></span>
+</div></header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div class="eyebrow">Live systematic multi-strategy book</div>
+    <h1>Six rules-based strategies. One real-money track record.</h1>
+    <p class="lede">A fully systematic long/short portfolio trading US stocks, Australian stocks and 51 futures markets. Every figure on this page comes from live Interactive Brokers accounts, net of all costs, since January 2024. Nothing here is backtested.</p>
+    <div class="kpis" id="kpis"></div>
+    <dl class="facts">
+      <div class="fact"><dt>Inception</dt><dd>2 Jan 2024</dd></div>
+      <div class="fact"><dt>Base currency</dt><dd>GBP</dd></div>
+      <div class="fact"><dt>Broker</dt><dd>Interactive Brokers</dd></div>
+      <div class="fact"><dt>Strategies</dt><dd>6, fully automated</dd></div>
+      <div class="fact"><dt>Markets</dt><dd>US · ASX · Futures</dd></div>
+      <div class="fact"><dt>Return basis</dt><dd>TWR, net of costs</dd></div>
+    </dl>
+    <div class="proto"><b>Preview.</b> Figures are being reconciled with IBKR PortfolioAnalyst before this site goes live.</div>
+  </div>
+
+  <section id="performance">
+    <div class="sec-head"><h2>Performance</h2><p>Growth of 100, live accounts vs S&amp;P 500 (SPY, total return)</p></div>
+    <div class="panel">
+      <div class="chart-top">
+        <div class="legend"><span><i style="background:var(--teal)"></i>Investing Canvas</span><span><i style="background:var(--bench)"></i>S&amp;P 500</span></div>
+        <div class="seg" role="group" aria-label="Chart range">
+          <button type="button" id="r-all" data-r="all" aria-pressed="true">Since inception</button>
+          <button type="button" id="r-2025" data-r="2025" aria-pressed="false">Since 2025</button>
+          <button type="button" id="r-2026" data-r="2026" aria-pressed="false">2026</button>
+          <button type="button" id="r-1y" data-r="1y" aria-pressed="false">12 months</button>
+        </div>
+      </div>
+      <div class="readout" id="readout"></div>
+      <svg id="eq" role="img" aria-label="Equity curve versus S&P 500"></svg>
+      <div class="uw-label">Drawdown from peak</div>
+      <svg id="uw" role="img" aria-label="Drawdown chart"></svg>
+    </div>
+
+    <div class="grid2" style="margin-top:20px">
+      <div class="panel">
+        <div class="sec-head" style="margin-bottom:8px"><h2 style="font-size:17px">Calendar years</h2></div>
+        <table><thead><tr><th>Year</th><th>Portfolio</th><th>S&amp;P 500</th><th>Excess</th></tr></thead><tbody id="years"></tbody></table>
+        <p style="font-family:var(--f-text);font-size:14px;color:var(--muted);margin:14px 0 0">2024 was the build-out year: fewer strategies on a much smaller account. 2025 was the first full year with the core system running. The full six-strategy book has been live since October 2026.</p>
+      </div>
+      <div class="panel">
+        <div class="sec-head" style="margin-bottom:8px"><h2 style="font-size:17px">Monthly returns (%)</h2></div>
+        <div class="scroll"><table class="heat" id="heat"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="risk">
+    <div class="sec-head"><h2>Risk</h2><p>Annualised from daily returns since inception</p></div>
+    <div class="grid2">
+      <div class="panel">
+        <table class="risk"><thead><tr><th>Metric</th><th>Portfolio</th><th>S&amp;P 500</th></tr></thead><tbody id="riskbody"></tbody></table>
+      </div>
+      <div class="panel">
+        <div class="sec-head" style="margin-bottom:14px"><h2 style="font-size:17px">Largest drawdowns</h2><p>Peak to trough, and time to recover</p></div>
+        <div class="dd-list" id="dds"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="strategies">
+    <div class="sec-head"><h2>Strategies</h2><p>Different markets, different styles, so they tend to struggle at different times</p></div>
+    <div class="strats">
+      <div class="strat"><div class="meta"><span>US stocks · long</span><span class="chip core">Since Jan 2024</span></div><h3>Fast Mean Reversion</h3><p>Buys large US companies after sharp short-term drops and sells into the first rebound. Short holding periods, many trades.</p></div>
+      <div class="strat"><div class="meta"><span>US stocks · long</span><span class="chip">Since Sep 2025</span></div><h3>Fast Momentum</h3><p>Holds the strongest US stocks and steps aside to cash when the broad market trend turns down.</p></div>
+      <div class="strat"><div class="meta"><span>Futures · long/short</span><span class="chip">Since Oct 2026</span></div><h3>Futures Trend</h3><p>Follows trends across 51 futures markets: equity indices, rates, currencies, metals, energy and agriculture. Built to make money when stocks fall hard.</p></div>
+      <div class="strat"><div class="meta"><span>ASX stocks · long</span><span class="chip">Since May 2026</span></div><h3>Trend Following</h3><p>Rides breakouts in Australian stocks and holds them while the trend lasts, cutting losers quickly.</p></div>
+      <div class="strat"><div class="meta"><span>ASX stocks · long</span><span class="chip">Since May 2026</span></div><h3>Weekly Momentum</h3><p>Holds the strongest Australian stocks, reviewed once a week.</p></div>
+      <div class="strat"><div class="meta"><span>ASX stocks · long</span><span class="chip">Since May 2026</span></div><h3>Weekly Mean Reversion</h3><p>Buys Australian stocks after weekly sell-offs and exits on the recovery.</p></div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="sec-head"><h2>How it's run</h2><p>The rules, not the parameters</p></div>
+    <div class="principles">
+      <div class="pr"><h3>Fully systematic</h3><p>Every entry, exit and position size comes from code. Orders are generated each day and placed automatically. There are no discretionary overrides.</p></div>
+      <div class="pr"><h3>Diversified by design</h3><p>Mean reversion, momentum and trend, across three markets and both directions. The futures book has been the offset when equities sell off.</p></div>
+      <div class="pr"><h3>Risk-based sizing</h3><p>Positions are sized by volatility, with caps per position, per strategy and per market, so no single trade or sleeve can dominate the book.</p></div>
+      <div class="pr"><h3>Checked every day</h3><p>Live fills are reconciled against the model every day and any gaps are fixed the same day. Every strategy was tested over many years of history before it ran with real money.</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="cta">
+      <div><h2>For allocators</h2><p>I'm open to conversations with allocators and seeding programmes. Full daily return series, broker statements and strategy documentation are available on request.</p></div>
+      <div class="links">
+        <a href="https://investingcanvas.substack.com" target="_blank" rel="noopener">Weekly updates on Substack <span>&rarr;</span></a>
+        <a href="https://investingcanvas.substack.com" target="_blank" rel="noopener">Get in touch <span>&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="notes">
+    <p><b>Methodology.</b> Returns are time-weighted, in GBP, from the daily net asset values of six Interactive Brokers accounts combined. Deposits and withdrawals are removed. Figures are net of commissions and financing costs. The S&amp;P 500 comparison uses SPY total return in USD and is shown for context only. It is not the portfolio's benchmark.</p>
+    <p><b>Important.</b> Past performance does not guarantee future results. This page is information about a personal trading account, not an offer to manage money or a solicitation of any kind, and nothing here is investment advice.</p>
+  </div>
+</main>
+
+<script>
+(async () => {
+const S = await (await fetch("data/track_record.json", { cache: "no-cache" })).json();
+const $ = (id) => document.getElementById(id);
+const sign = (v, d = 1) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d);
+const pct = (v, d = 1) => sign(v, d) + "%";
+const cls = (v) => (v >= 0 ? "pos" : "neg");
+const fmtDate = (d, opt = { day: "numeric", month: "short", year: "numeric" }) => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", opt);
+$("asof").textContent = fmtDate(S.asOf);
+
+// KPIs
+const ytd = S.yearly["2026"];
+$("kpis").innerHTML = [
+  [pct(S.total), "Since inception", `S&P 500 ${pct(S.spyTotal)}`, S.total],
+  [pct(S.cagr), "Annualised return", `S&P 500 ${pct(S.spyCagr)}`, S.cagr],
+  [pct(ytd.p), "2026 year to date", `S&P 500 ${pct(ytd.s)}`, ytd.p],
+  [S.sharpe.toFixed(2), "Sharpe ratio", `S&P 500 ${S.spySharpe.toFixed(2)}`, 1],
+  [pct(S.maxdd, 2), "Max drawdown", `S&P 500 ${pct(S.spyMaxdd)}`, -1],
+].map(([b, s, m, v]) => `<div class="kpi"><b class="${v >= 0 ? "" : "neg"}">${b}</b><span>${s}</span><small>${m}</small></div>`).join("");
+
+// years
+$("years").innerHTML = Object.entries(S.yearly).map(([y, o]) => {
+  const tag = y === "2026" ? '<span class="tag">YTD</span>' : y === "2024" ? '<span class="tag" style="color:var(--muted)">Build-out</span>' : "";
+  return `<tr><td>${y}${tag}</td><td class="num ${cls(o.p)}">${pct(o.p)}</td><td class="num">${pct(o.s)}</td><td class="num ${cls(o.p - o.s)}">${sign(o.p - o.s)}</td></tr>`;
+}).join("");
+
+// heatmap
+const M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const maxAbsM = Math.max(...Object.values(S.monthly).flatMap((o) => Object.values(o).map((x) => Math.abs(x.p))));
+const shade = (v) => { const a = Math.min(1, Math.abs(v) / 10) * 0.85 + 0.08; return v >= 0 ? `color-mix(in srgb, var(--pos) ${Math.round(a * 100)}%, transparent)` : `color-mix(in srgb, var(--neg) ${Math.round(a * 100)}%, transparent)`; };
+$("heat").innerHTML = `<thead><tr><th>Year</th>${M.map((m) => `<th>${m}</th>`).join("")}<th>Year</th></tr></thead><tbody>` +
+  Object.keys(S.monthly).map((y) => `<tr><td>${y}</td>${M.map((_, i) => { const x = S.monthly[y][i + 1]; if (!x) return "<td></td>"; const strong = Math.abs(x.p) > 5; return `<td class="c num" title="${M[i]} ${y}: ${pct(x.p, 2)} (S&P ${pct(x.s, 1)})" style="background:${shade(x.p)};color:${strong ? "var(--surface)" : "var(--ink)"}">${sign(x.p)}</td>`; }).join("")}<td class="num yr ${cls(S.yearly[y].p)}">${sign(S.yearly[y].p)}</td></tr>`).join("") + "</tbody>";
+
+// risk table
+const posM = (S.winMonths / S.nMonths * 100);
+$("riskbody").innerHTML = [
+  ["Annualised return", pct(S.cagr), pct(S.spyCagr)],
+  ["Volatility", S.vol.toFixed(1) + "%", S.spyVol.toFixed(1) + "%"],
+  ["Sharpe ratio", S.sharpe.toFixed(2), S.spySharpe.toFixed(2)],
+  ["Sortino ratio", S.sortino.toFixed(2), "–"],
+  ["Max drawdown", pct(S.maxdd, 2), pct(S.spyMaxdd, 2)],
+  ["Return / max drawdown", S.calmar.toFixed(2), (S.spyCagr / -S.spyMaxdd).toFixed(2)],
+  ["Beta to S&P 500", S.beta.toFixed(2), "1.00"],
+  ["Correlation to S&P 500", S.corr.toFixed(2), "1.00"],
+  ["Positive months", `${S.winMonths} of ${S.nMonths}`, "–"],
+  ["Best / worst month", `${pct(S.bestM)} / ${pct(S.worstM)}`, "–"],
+].map(([a, b, c]) => `<tr><td>${a}</td><td class="num">${b}</td><td class="num">${c}</td></tr>`).join("");
+
+// drawdown episodes
+const C = S.curve; const eps = []; let pk = C[0], ep = null;
+C.forEach((p) => { if (p[1] >= pk[1]) { if (ep) { ep.rec = p[0]; eps.push(ep); ep = null; } pk = p; } else { const dd = (p[1] / pk[1] - 1) * 100; if (!ep) ep = { peak: pk[0], dd, trough: p[0] }; else if (dd < ep.dd) { ep.dd = dd; ep.trough = p[0]; } } });
+if (ep) { ep.rec = null; eps.push(ep); }
+const days = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
+const short = (d) => fmtDate(d, { month: "short", year: "numeric" });
+$("dds").innerHTML = eps.sort((a, b) => a.dd - b.dd).slice(0, 5).map((e) => `<div class="dd"><b>${pct(e.dd, 2)}</b><div>${short(e.peak)} → ${short(e.trough)}<small>${e.rec ? `Recovered ${short(e.rec)}, ${days(e.peak, e.rec)} days peak to new high` : `Still recovering, now ${pct(C[C.length - 1][3])}`}</small><div class="bar"><i style="width:${Math.abs(e.dd) / Math.abs(S.maxdd) * 100}%"></i></div></div></div>`).join("");
+
+// charts
+const NS = "http://www.w3.org/2000/svg";
+let range = "all";
+function slice() {
+  if (range === "all") return C;
+  const start = range === "2026" ? "2025-12-31" : range === "2025" ? "2024-12-31" : (() => { const d = new Date(S.asOf); d.setFullYear(d.getFullYear() - 1); return d.toISOString().slice(0, 10); })();
+  const i = Math.max(0, C.findIndex((p) => p[0] >= start) - 1); const b = C[i];
+  let pk = 0;
+  return C.slice(i).map((p) => { const v = p[1] / b[1] * 100; pk = Math.max(pk, v); return [p[0], v, p[2] / b[2] * 100, (v / pk - 1) * 100]; });
+}
+function draw() {
+  const data = slice(); const svg = $("eq"), uw = $("uw");
+  const W = svg.clientWidth || 800, H = Math.max(240, Math.min(380, W * 0.42)), UH = 110;
+  const L = 8, R = 52, T = 10, B = 24;
+  const xs = (i) => L + (i / (data.length - 1)) * (W - L - R);
+  const vals = data.flatMap((p) => [p[1], p[2]]); let lo = Math.min(...vals), hi = Math.max(...vals);
+  const padv = (hi - lo) * 0.06; lo -= padv; hi += padv;
+  const ys = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  const step = (hi - lo) > 60 ? 20 : (hi - lo) > 25 ? 10 : 5;
+  let g = "";
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) g += `<line x1="${L}" x2="${W - R}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--soft)" stroke-width="1"/><text x="${W - R + 8}" y="${ys(v) + 4}">${v.toFixed(0)}</text>`;
+  // year ticks
+  let lastY = "";
+  data.forEach((p, i) => { const y = p[0].slice(0, 4), m = p[0].slice(5, 7); const key = range === "all" ? y : p[0].slice(0, 7);
+    if (key !== lastY && i > 0) { if (range === "all" || ["01","04","07","10"].includes(m)) { const lab = range === "all" ? y : fmtDate(p[0], { month: "short" }); g += `<line x1="${xs(i)}" x2="${xs(i)}" y1="${T}" y2="${H - B}" stroke="var(--soft)"/><text x="${xs(i) + 4}" y="${H - 6}">${lab}</text>`; } }
+    lastY = key; });
+  const line = (k) => data.map((p, i) => `${i ? "L" : "M"}${xs(i).toFixed(1)},${ys(p[k]).toFixed(1)}`).join("");
+  const area = line(1) + `L${xs(data.length - 1)},${H - B}L${xs(0)},${H - B}Z`;
+  const lastP = data[data.length - 1];
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  svg.innerHTML = `<defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--teal)" stop-opacity=".18"/><stop offset="1" stop-color="var(--teal)" stop-opacity="0"/></linearGradient></defs>${g}
+    <path d="${area}" fill="url(#ga)"/><path d="${line(2)}" fill="none" stroke="var(--bench)" stroke-width="1.6"/>
+    <path d="${line(1)}" fill="none" stroke="var(--teal)" stroke-width="2.2"/>
+    <circle cx="${xs(data.length - 1)}" cy="${ys(lastP[1])}" r="4" fill="var(--teal)"/>
+    <line id="hx" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-dasharray="3 3" opacity="0"/>
+    <circle id="hp" r="4" fill="var(--teal)" opacity="0"/><circle id="hs" r="3.5" fill="var(--bench)" opacity="0"/>
+    <rect id="hit" x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent"/>`;
+  // underwater
+  const mdd = Math.min(...data.map((p) => p[3]), -1); const lo2 = Math.floor(mdd / 5) * 5;
+  const yu = (v) => 4 + (v / lo2) * (UH - 22);
+  let g2 = ""; for (let v = 0; v >= lo2; v -= 5) g2 += `<line x1="${L}" x2="${W - R}" y1="${yu(v)}" y2="${yu(v)}" stroke="var(--soft)"/><text x="${W - R + 8}" y="${yu(v) + 4}">${v}%</text>`;
+  const ua = data.map((p, i) => `${i ? "L" : "M"}${xs(i).toFixed(1)},${yu(p[3]).toFixed(1)}`).join("") + `L${xs(data.length - 1)},${yu(0)}L${xs(0)},${yu(0)}Z`;
+  uw.setAttribute("viewBox", `0 0 ${W} ${UH}`); uw.setAttribute("height", UH);
+  uw.innerHTML = g2 + `<path d="${ua}" fill="var(--neg-bg)" stroke="var(--neg)" stroke-width="1.2"/>`;
+  const base = data[0];
+  const show = (i) => { const p = data[i]; $("readout").innerHTML = `${fmtDate(p[0])} &nbsp; <b class="${cls(p[1] - 100)}">${pct(p[1] - 100)}</b> portfolio &nbsp;·&nbsp; <b>${pct(p[2] - 100)}</b> S&amp;P 500 &nbsp;·&nbsp; drawdown <b>${pct(p[3])}</b>`; };
+  show(data.length - 1);
+  const hit = svg.querySelector("#hit"), hx = svg.querySelector("#hx"), hp = svg.querySelector("#hp"), hs = svg.querySelector("#hs");
+  const move = (ev) => { const r = svg.getBoundingClientRect(); const x = (ev.clientX - r.left) * (W / r.width); const i = Math.max(0, Math.min(data.length - 1, Math.round((x - L) / (W - L - R) * (data.length - 1)))); hx.setAttribute("x1", xs(i)); hx.setAttribute("x2", xs(i)); hx.setAttribute("opacity", 1); hp.setAttribute("cx", xs(i)); hp.setAttribute("cy", ys(data[i][1])); hp.setAttribute("opacity", 1); hs.setAttribute("cx", xs(i)); hs.setAttribute("cy", ys(data[i][2])); hs.setAttribute("opacity", 1); show(i); };
+  hit.addEventListener("pointermove", move);
+  hit.addEventListener("pointerleave", () => { [hx, hp, hs].forEach((e) => e.setAttribute("opacity", 0)); show(data.length - 1); });
+}
+document.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => { range = b.dataset.r; document.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); }));
+draw(); let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(draw, 120); });
+})();
+</script>
+</body>
+</html>
