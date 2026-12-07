@@ -435,6 +435,8 @@ const pct = (v, d = 1) => sign(v, d) + "%";
 const cls = (v) => (v >= 0 ? "pos" : "neg");
 const fmtDate = (d, opt = { day: "numeric", month: "short", year: "numeric" }) => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", opt);
 $("asof").textContent = fmtDate(S.asOf); $("asof2").textContent = fmtDate(S.asOf);
+// cache-bust the factsheet link per data date so browsers never show a stale PDF
+document.querySelectorAll('a[href^="assets/investing-canvas-factsheet.pdf"]').forEach((a) => { a.href = "assets/investing-canvas-factsheet.pdf?v=" + S.asOf.replace(/-/g, ""); });
 
 // KPIs
 const ytd = S.yearly["2026"];
