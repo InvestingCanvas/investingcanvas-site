@@ -281,7 +281,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     <div class="eyebrow">Live systematic multi-strategy book</div>
     <h1>Rules-based strategies. One real-money track record.</h1>
     <p class="lede">A fully systematic long/short portfolio trading individual global equities and globally diversified futures markets. Every figure on this page comes from live Interactive Brokers accounts, net of all costs, since January 2024. Nothing here is backtested.</p>
-    <div class="hero-cta"><a class="btn" href="assets/investing-canvas-factsheet.pdf" target="_blank" rel="noopener">Download factsheet (PDF)</a><a class="btn ghost" href="#contact">For allocators</a></div>
+    <div class="hero-cta"><a class="btn" href="assets/investing-canvas-factsheet.pdf" target="_blank" rel="noopener">Download factsheet (PDF)</a><a class="btn ghost" href="assets/investing-canvas-how-it-works.pdf" target="_blank" rel="noopener">How it works (PDF)</a><a class="btn ghost" href="#contact">For allocators</a></div>
     </div>
     <aside class="livecard" aria-label="Live book summary">
       <div class="lc-top"><span class="lc-pill"><i></i>LIVE BOOK</span><span class="lc-date" id="lcdate"></span></div>
@@ -403,6 +403,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <div class="links">
         <a href="mailto:info@investingcanvas.com?subject=Investing%20Canvas%20enquiry">Email me <span>&rarr;</span></a>
         <a href="assets/investing-canvas-factsheet.pdf" target="_blank" rel="noopener">Download the factsheet (PDF) <span>&darr;</span></a>
+        <a href="assets/investing-canvas-how-it-works.pdf" target="_blank" rel="noopener">How it works: strategy overview (PDF) <span>&darr;</span></a>
         <a href="https://investingcanvas.substack.com" target="_blank" rel="noopener">Weekly updates on Substack <span>&rarr;</span></a>
       </div>
     </div>
@@ -436,7 +437,7 @@ const cls = (v) => (v >= 0 ? "pos" : "neg");
 const fmtDate = (d, opt = { day: "numeric", month: "short", year: "numeric" }) => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", opt);
 $("asof").textContent = fmtDate(S.asOf); $("asof2").textContent = fmtDate(S.asOf);
 // cache-bust the factsheet link per data date so browsers never show a stale PDF
-document.querySelectorAll('a[href^="assets/investing-canvas-factsheet.pdf"]').forEach((a) => { a.href = "assets/investing-canvas-factsheet.pdf?v=" + S.asOf.replace(/-/g, ""); });
+document.querySelectorAll('a[href^="assets/investing-canvas-factsheet.pdf"], a[href^="assets/investing-canvas-how-it-works.pdf"]').forEach((a) => { a.href = a.getAttribute("href").split("?")[0] + "?v=" + S.asOf.replace(/-/g, ""); });
 
 // KPIs
 const ytd = S.yearly["2026"];
