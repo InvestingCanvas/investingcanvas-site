@@ -137,6 +137,7 @@ h2{font-size:24px;font-weight:800;letter-spacing:-.015em;margin:0}
 .legend{display:flex;gap:18px;font-size:13px;font-weight:600;color:var(--muted)}
 .legend span{display:flex;align-items:center;gap:7px}
 .legend i{width:18px;height:3px;border-radius:2px;display:inline-block}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap}
 .seg{display:flex;background:var(--soft);border-radius:9px;padding:3px}
 .seg button{font:600 12px var(--f-display);border:0;background:transparent;color:var(--muted);padding:6px 12px;border-radius:7px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -311,11 +312,17 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     <div class="panel">
       <div class="chart-top">
         <div class="legend"><span><i style="background:var(--teal)"></i>Investing Canvas</span><span><i style="background:var(--bench)"></i>S&amp;P 500</span></div>
-        <div class="seg" role="group" aria-label="Chart range">
+        <div class="ctrls">
+        <div class="seg" id="rangeSeg" role="group" aria-label="Chart range">
           <button type="button" id="r-all" data-r="all" aria-pressed="true">Since inception</button>
           <button type="button" id="r-2025" data-r="2025" aria-pressed="false">Since 2025</button>
           <button type="button" id="r-2026" data-r="2026" aria-pressed="false">2026</button>
           <button type="button" id="r-1y" data-r="1y" aria-pressed="false">12 months</button>
+        </div>
+        <div class="seg" id="scaleSeg" role="group" aria-label="Chart scale">
+          <button type="button" data-s="lin" aria-pressed="true" title="Linear scale">Linear</button>
+          <button type="button" data-s="log" aria-pressed="false" title="Logarithmic scale: equal percentage moves look the same size">Log</button>
+        </div>
         </div>
       </div>
       <div class="readout" id="readout"></div>
@@ -532,7 +539,8 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
 // charts
 const NS = "http://www.w3.org/2000/svg";
 let range = S.s25 ? "2025" : "all";
-document.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.r === range));
+let scale = "lin";
+document.querySelectorAll("#rangeSeg button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.r === range));
 function slice() {
   if (range === "all") return C;
   const start = range === "2026" ? "2026-01-01" : range === "2025" ? "2025-01-01" : (() => { const d = new Date(S.asOf); d.setFullYear(d.getFullYear() - 1); return d.toISOString().slice(0, 10); })();
@@ -545,12 +553,22 @@ function draw() {
   const W = svg.clientWidth || 800, H = Math.max(240, Math.min(380, W * 0.42)), UH = 110;
   const L = 8, R = 52, T = 10, B = 24;
   const xs = (i) => L + (i / (data.length - 1)) * (W - L - R);
-  const vals = data.flatMap((p) => [p[1], p[2]]); let lo = Math.min(...vals), hi = Math.max(...vals);
+  const LOG = scale === "log", f = LOG ? Math.log : (v) => v;
+  const vals = data.flatMap((p) => [f(p[1]), f(p[2])]); let lo = Math.min(...vals), hi = Math.max(...vals);
   const padv = (hi - lo) * 0.06; lo -= padv; hi += padv;
-  const ys = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
-  const step = (hi - lo) > 60 ? 20 : (hi - lo) > 25 ? 10 : 5;
+  const ys = (v) => T + (1 - (f(v) - lo) / (hi - lo)) * (H - T - B);
+  let ticks = [];
+  if (LOG) {
+    const a = Math.exp(lo), b = Math.exp(hi);
+    const nice = [10,20,30,40,50,60,70,80,90,100,125,150,175,200,250,300,400,500,600,800,1000];
+    ticks = nice.filter((v) => v >= a && v <= b);
+    while (ticks.length > 7) ticks = ticks.filter((_, k) => k % 2 === 0);
+  } else {
+    const step = (hi - lo) > 60 ? 20 : (hi - lo) > 25 ? 10 : 5;
+    for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(v);
+  }
   let g = "";
-  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) g += `<line x1="${L}" x2="${W - R}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--soft)" stroke-width="1"/><text x="${W - R + 8}" y="${ys(v) + 4}">${v.toFixed(0)}</text>`;
+  for (const v of ticks) g += `<line x1="${L}" x2="${W - R}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--soft)" stroke-width="1"/><text x="${W - R + 8}" y="${ys(v) + 4}">${v.toFixed(0)}</text>`;
   // year ticks
   let lastY = "";
   data.forEach((p, i) => { const y = p[0].slice(0, 4), m = p[0].slice(5, 7); const key = range === "all" ? y : p[0].slice(0, 7);
@@ -585,7 +603,8 @@ function draw() {
   hit.addEventListener("pointermove", move);
   hit.addEventListener("pointerleave", () => { [hx, hp, hs].forEach((e) => e.setAttribute("opacity", 0)); show(data.length - 1); });
 }
-document.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => { range = b.dataset.r; document.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); }));
+document.querySelectorAll("#rangeSeg button").forEach((b) => b.addEventListener("click", () => { range = b.dataset.r; document.querySelectorAll("#rangeSeg button").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); }));
+document.querySelectorAll("#scaleSeg button").forEach((b) => b.addEventListener("click", () => { scale = b.dataset.s; document.querySelectorAll("#scaleSeg button").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); }));
 draw(); let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(draw, 120); });
 $("yr").textContent = S.asOf.slice(0, 4);
 
