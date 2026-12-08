@@ -72,6 +72,18 @@ nav a{color:var(--muted);text-decoration:none} nav a:hover{color:var(--ink)}
 .live i{width:8px;height:8px;border-radius:50%;background:var(--pos);box-shadow:0 0 0 3px var(--pos-bg)}
 @media (max-width:820px){nav{display:none}}
 
+/* side rail: section dashes in the empty left margin, wide screens only */
+.rail{display:none}
+@media (min-width:1400px){
+  .rail{display:block;position:fixed;top:50%;transform:translateY(-50%);left:max(16px,calc((100vw - 1120px) / 2 - 190px));width:160px;z-index:4}
+  .rail a{display:flex;align-items:center;gap:12px;padding:9px 0;text-decoration:none;color:var(--muted);font-size:12.5px;font-weight:600}
+  .rail a i{display:block;height:2px;width:22px;border-radius:2px;background:color-mix(in srgb,var(--muted) 45%,transparent);transition:width .25s ease,background .25s ease;flex:none}
+  .rail a span{opacity:0;transform:translateX(-4px);transition:opacity .2s ease,transform .2s ease;white-space:nowrap}
+  .rail:hover a span,.rail a.on span{opacity:1;transform:none}
+  .rail a:hover{color:var(--ink)} .rail a:hover i{width:34px;background:var(--muted)}
+  .rail a.on{color:var(--ink)} .rail a.on i{width:44px;background:var(--teal)}
+}
+
 /* hero */
 .hero{padding-block:56px 28px;position:relative}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
@@ -277,6 +289,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   <span class="live" title="Updated automatically after every trading day"><i></i>Data to <span id="asof"></span></span>
 </div></header>
 
+<aside class="rail" id="rail" aria-label="Jump to section"></aside>
 <main class="wrap" id="top">
   <div class="hero">
    <div class="hero-grid">
@@ -606,6 +619,18 @@ function draw() {
 document.querySelectorAll("#rangeSeg button").forEach((b) => b.addEventListener("click", () => { range = b.dataset.r; document.querySelectorAll("#rangeSeg button").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); }));
 document.querySelectorAll("#scaleSeg button").forEach((b) => b.addEventListener("click", () => { scale = b.dataset.s; document.querySelectorAll("#scaleSeg button").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); }));
 draw(); let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(draw, 120); });
+// side rail: one dash per visible section, current one highlighted
+(() => {
+  const rail = $("rail"); if (!rail) return;
+  const secs = [["top", "Overview"], ["performance", "Performance"], ["risk", "Risk"], ["stats", "Statistics"], ["strategies", "Strategies"], ["process", "How it's run"], ["updates", "Updates"], ["contact", "Contact"]]
+    .map(([id, t]) => [document.getElementById(id), t]).filter(([el]) => el && !el.hidden);
+  rail.innerHTML = secs.map(([el, t]) => `<a href="#${el.id}"><i></i><span>${t}</span></a>`).join("");
+  const links = [...rail.querySelectorAll("a")];
+  const spy = () => { let k = 0; secs.forEach(([el], i) => { if (el.getBoundingClientRect().top <= 140) k = i; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) k = secs.length - 1;
+    links.forEach((a, i) => a.classList.toggle("on", i === k)); };
+  addEventListener("scroll", spy, { passive: true }); spy();
+})();
 $("yr").textContent = S.asOf.slice(0, 4);
 
 // ---------- statistics (all from the live daily curve) ----------
