@@ -379,15 +379,15 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <div class="strat"><div class="meta"><span>Individual global equities · long</span></div><h3>Weekly Mean Reversion</h3><p>Buys stocks after weekly sell-offs and exits on the recovery.</p></div>
     </div>
     <div class="grid-eq" id="sleevewrap" style="margin-top:20px" hidden>
-      <div class="panel"><h3 class="ph">What drove returns</h3><p class="pn" id="contribnote">Each strategy's contribution to the whole book, in percentage points, since all equity strategies went live on 1 May 2026</p><div id="contrib" class="contrib"></div></div>
-      <div class="panel"><h3 class="ph">How the strategies move together</h3><p class="pn">Correlation of live daily returns. Low numbers mean they rarely have bad days at the same time. Futures Trend has only been live since 19 Oct 2026, so its figures rest on few days</p><div class="scroll"><table class="corr" id="corr"></table></div></div>
+      <div class="panel"><h3 class="ph">What drove returns</h3><p class="pn" id="contribnote">Each strategy's contribution to the whole book, in percentage points</p><div id="contrib" class="contrib"></div></div>
+      <div class="panel"><h3 class="ph">How the strategies move together</h3><p class="pn">Correlation of live daily returns. Low numbers mean they rarely have bad days at the same time. Futures Trend is the newest strategy, so its figures rest on fewer days</p><div class="scroll"><table class="corr" id="corr"></table></div></div>
     </div>
   </section>
 
   <section id="process">
     <div class="sec-head"><h2>How it's run</h2><p>The rules, not the parameters</p></div>
     <div class="principles">
-      <div class="pr"><h3>Fully systematic</h3><p>Every entry, exit and position size comes from code. Orders are generated each day and placed automatically. There are no discretionary overrides.</p></div>
+      <div class="pr"><h3>Fully systematic</h3><p>Every entry, exit and position size comes from robust trading rules in code. Orders are generated each day and placed automatically. There are no discretionary overrides.</p></div>
       <div class="pr"><h3>Diversified by design</h3><p>Mean reversion, momentum and trend, across individual global equities and futures, long and short. The futures book has been the offset when equities sell off.</p></div>
       <div class="pr"><h3>Risk-based sizing</h3><p>Positions are sized by volatility, with caps per position, per strategy and per market, so no single trade or sleeve can dominate the book.</p></div>
       <div class="pr"><h3>Checked every day</h3><p>Live fills are reconciled against the model every day and any gaps are fixed the same day. Every strategy was tested over many years of history before it ran with real money.</p></div>
@@ -691,7 +691,7 @@ fetch("data/sleeves.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() :
   const z = (-neg / (mx - neg || 1)) * 100;
   $("contrib").innerHTML = [...sl.sleeves].sort((a, b) => b.contrib - a.contrib).map((s) => {
     const w = Math.abs(s.contrib) / (mx - neg || 1) * 100;
-    return `<div class="cb"><span>${esc(s.name)}${s.from > sl.since ? `<small style="display:block;color:var(--muted);font-size:11px">since ${fmtDate(s.from, { day: "numeric", month: "short" })}</small>` : ""}</span><div class="tr"><i style="left:${s.contrib >= 0 ? z : z - w}%;width:${w}%;background:${s.contrib >= 0 ? "var(--teal)" : "var(--neg)"}"></i><span class="z" style="left:${z}%"></span></div><b class="${cls(s.contrib)}">${sign(s.contrib, 1)}</b></div>`;
+    return `<div class="cb"><span>${esc(s.name)}</span><div class="tr"><i style="left:${s.contrib >= 0 ? z : z - w}%;width:${w}%;background:${s.contrib >= 0 ? "var(--teal)" : "var(--neg)"}"></i><span class="z" style="left:${z}%"></span></div><b class="${cls(s.contrib)}">${sign(s.contrib, 1)}</b></div>`;
   }).join("") + `<p class="pn" style="margin:6px 0 0">To ${fmtDate(sl.asOf)}. Points add up to roughly the book's return over the period.</p>`;
   const short2 = (n) => n.replace("Mean Reversion", "Mean Rev.").replace("Following", "Foll.");
   const cc = (v) => v == null ? "var(--soft)" : v >= 0 ? `color-mix(in srgb,var(--teal) ${Math.round(Math.abs(v) * 85 + 6)}%,var(--soft))` : `color-mix(in srgb,var(--neg) ${Math.round(Math.abs(v) * 85 + 6)}%,var(--soft))`;
