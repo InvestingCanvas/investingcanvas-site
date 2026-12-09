@@ -340,7 +340,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       </div>
       <div class="readout" id="readout"></div>
       <svg id="eq" role="img" aria-label="Equity curve versus S&P 500"></svg>
-      <div class="uw-label">Drawdown from peak</div>
+      <div class="uw-label">Drawdown from peak <span style="font-weight:400;opacity:.8">· <i style="display:inline-block;width:14px;height:2px;background:var(--neg);vertical-align:middle"></i> portfolio &nbsp;<i style="display:inline-block;width:14px;height:2px;background:var(--bench);vertical-align:middle"></i> S&amp;P 500</span></div>
       <svg id="uw" role="img" aria-label="Drawdown chart"></svg>
       <ol class="events" id="events"></ol>
     </div>
@@ -602,14 +602,16 @@ function draw() {
       return `<g class="ev"><title>${esc(fmtDate(e.d))}: ${esc(e.t)}</title><line x1="${xs(i)}" x2="${xs(i)}" y1="${y + 8}" y2="${ys(data[i][1])}" stroke="var(--ink)" stroke-width="1" opacity=".5"/><circle cx="${xs(i)}" cy="${y}" r="8.5"/><text x="${xs(i)}" y="${y + 3.5}">${k + 1}</text></g>`; }).join("")}`;
   if (!window.__drawn) { window.__drawn = true; const pth = svg.querySelector("#eqp"); const len = Math.ceil(pth.getTotalLength()); pth.style.setProperty("--len", len); pth.classList.add("eqline"); }
   // underwater
-  const mdd = Math.min(...data.map((p) => p[3]), -1); const lo2 = Math.floor(mdd / 5) * 5;
+  let spk = -Infinity; const sdd = data.map((p) => { spk = Math.max(spk, p[2]); return (p[2] / spk - 1) * 100; });
+  const mdd = Math.min(...data.map((p) => p[3]), ...sdd, -1); const lo2 = Math.floor(mdd / 5) * 5;
   const yu = (v) => 4 + (v / lo2) * (UH - 22);
   let g2 = ""; for (let v = 0; v >= lo2; v -= 5) g2 += `<line x1="${L}" x2="${W - R}" y1="${yu(v)}" y2="${yu(v)}" stroke="var(--soft)"/><text x="${W - R + 8}" y="${yu(v) + 4}">${v}%</text>`;
   const ua = data.map((p, i) => `${i ? "L" : "M"}${xs(i).toFixed(1)},${yu(p[3]).toFixed(1)}`).join("") + `L${xs(data.length - 1)},${yu(0)}L${xs(0)},${yu(0)}Z`;
   uw.setAttribute("viewBox", `0 0 ${W} ${UH}`); uw.setAttribute("height", UH);
-  uw.innerHTML = g2 + `<path d="${ua}" fill="var(--neg-bg)" stroke="var(--neg)" stroke-width="1.2"/>`;
+  const su = sdd.map((v, i) => `${i ? "L" : "M"}${xs(i).toFixed(1)},${yu(v).toFixed(1)}`).join("");
+  uw.innerHTML = g2 + `<path d="${ua}" fill="var(--neg-bg)" stroke="var(--neg)" stroke-width="1.2"/><path d="${su}" fill="none" stroke="var(--bench)" stroke-width="1.3" opacity=".75"/>`;
   const base = data[0];
-  const show = (i) => { const p = data[i]; $("readout").innerHTML = `${fmtDate(p[0])} &nbsp; <b class="${cls(p[1] - 100)}">${pct(p[1] - 100)}</b> portfolio &nbsp;·&nbsp; <b>${pct(p[2] - 100)}</b> S&amp;P 500 &nbsp;·&nbsp; drawdown <b>${pct(p[3])}</b>`; };
+  const show = (i) => { const p = data[i]; $("readout").innerHTML = `${fmtDate(p[0])} &nbsp; <b class="${cls(p[1] - 100)}">${pct(p[1] - 100)}</b> portfolio &nbsp;·&nbsp; <b>${pct(p[2] - 100)}</b> S&amp;P 500 &nbsp;·&nbsp; drawdown <b>${pct(p[3])}</b> <span style="color:var(--muted)">(S&amp;P ${pct(sdd[i])})</span>`; };
   show(data.length - 1);
   const hit = svg.querySelector("#hit"), hx = svg.querySelector("#hx"), hp = svg.querySelector("#hp"), hs = svg.querySelector("#hs");
   const move = (ev) => { const r = svg.getBoundingClientRect(); const x = (ev.clientX - r.left) * (W / r.width); const i = Math.max(0, Math.min(data.length - 1, Math.round((x - L) / (W - L - R) * (data.length - 1)))); hx.setAttribute("x1", xs(i)); hx.setAttribute("x2", xs(i)); hx.setAttribute("opacity", 1); hp.setAttribute("cx", xs(i)); hp.setAttribute("cy", ys(data[i][1])); hp.setAttribute("opacity", 1); hs.setAttribute("cx", xs(i)); hs.setAttribute("cy", ys(data[i][2])); hs.setAttribute("opacity", 1); show(i); };
