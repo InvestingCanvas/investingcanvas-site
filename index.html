@@ -223,6 +223,14 @@ tr:last-child td{border-bottom:none}
 
 /* risk */
 .risk td:nth-child(2){font-weight:600}
+@media (max-width:560px){
+  .panel{padding:16px 12px}
+  table.risk,table.mt{width:100%;table-layout:fixed}
+  :is(table.risk,table.mt) :is(th,td){padding:8px 4px;font-size:12.5px;overflow-wrap:anywhere}
+  :is(table.risk,table.mt) th{font-size:9px;letter-spacing:.04em}
+  :is(table.risk,table.mt) :is(th,td):first-child{width:34%;padding-left:2px}
+  :is(table.risk,table.mt) :is(th,td):not(:first-child){text-align:right}
+}
 .dd-list{display:grid;gap:10px}
 .dd{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;font-size:13px}
 .dd b{font-family:var(--f-data);font-weight:600;color:var(--neg)}
@@ -383,7 +391,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     </div>
     <div class="grid-eq" style="margin-top:20px">
       <div class="panel"><h3 class="ph">Return profile</h3><table class="risk"><thead><tr><th>Metric</th><th>Portfolio</th><th>S&amp;P 500</th><th class="btc">Simulated<br>2000–23</th></tr></thead><tbody id="profile"></tbody></table></div>
-      <div class="panel"><h3 class="ph">Volatility by period</h3><p class="pn">The book has changed as strategies were added, so its volatility has too</p><table><thead><tr><th>Period</th><th>Daily vol</th><th>Annualised</th><th>Return</th></tr></thead><tbody id="regimes"></tbody></table></div>
+      <div class="panel"><h3 class="ph">Volatility by period</h3><p class="pn">The book has changed as strategies were added, so its volatility has too</p><table class="mt"><thead><tr><th>Period</th><th>Daily vol</th><th>Annualised</th><th>Return</th></tr></thead><tbody id="regimes"></tbody></table></div>
     </div>
   </section>
 
