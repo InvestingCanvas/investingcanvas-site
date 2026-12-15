@@ -273,6 +273,15 @@ tr:last-child td{border-bottom:none}
 .pr h3{font-size:15px;margin:0 0 4px;font-weight:700}
 .pr p{font-family:var(--f-text);font-size:16px;color:var(--muted);margin:0;max-width:60ch}
 
+/* email sign-up + waitlist */
+.hero-note{font-family:var(--f-text);font-size:15px;color:var(--muted);margin:12px 0 0}
+.join{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.join{grid-template-columns:minmax(0,1fr)}}
+.jcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;align-items:flex-start}
+.jcard h3{font-size:18px;margin:0 0 6px;font-weight:700}
+.jcard p{font-family:var(--f-text);font-size:16px;line-height:1.5;color:var(--muted);margin:0 0 18px;max-width:52ch}
+.jcard .btn{margin-top:auto}
+
 /* contact + notes */
 .cta{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--teal);color:#fff;border-radius:16px;padding:32px}
 .cta h2{color:#fff} .cta p{font-family:var(--f-text);font-size:17px;opacity:.88;margin:10px 0 0;max-width:52ch}
@@ -310,7 +319,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <body>
 <header><div class="wrap">
   <a class="brand" href="#top" aria-label="Investing Canvas home"><img class="logo-light" src="assets/logo.png" alt="Investing Canvas" width="88" height="40"><img class="logo-dark" src="assets/logo-white.png" alt="" width="88" height="40"></a>
-  <nav aria-label="Sections"><a href="#performance">Performance</a><a href="#risk">Risk</a><a href="#stats">Statistics</a><a href="#strategies">Strategies</a><a href="#process">Process</a><a href="#updates">Updates</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Sections"><a href="#performance">Performance</a><a href="#risk">Risk</a><a href="#stats">Statistics</a><a href="#strategies">Strategies</a><a href="#process">Process</a><a href="#updates">Updates</a><a href="#join">Subscribe</a><a href="#contact">Contact</a></nav>
   <span class="live" title="Updated automatically after every trading day"><i></i>Data to <span id="asof"></span></span>
 </div></header>
 
@@ -322,7 +331,8 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     <div class="eyebrow">Live systematic multi-strategy book</div>
     <h1>Rules-based systematic trading. One real-money track record.</h1>
     <p class="lede">A fully systematic long/short portfolio trading individual global equities and globally diversified futures markets. Every figure on this page comes from live Interactive Brokers accounts, net of all costs, since January 2024. The only simulated figures are clearly labelled in Statistics.</p>
-    <div class="hero-cta"><a class="btn" href="assets/investing-canvas-factsheet.pdf" target="_blank" rel="noopener">Download factsheet (PDF)</a><a class="btn ghost" href="assets/investing-canvas-how-it-works.pdf" target="_blank" rel="noopener">How it works (PDF)</a><a class="btn ghost" href="#contact">For allocators</a></div>
+    <div class="hero-cta"><a class="btn" href="https://investingcanvas.substack.com/subscribe?utm_source=website&utm_medium=hero" target="_blank" rel="noopener" onclick="window.gtag&&gtag('event','subscribe_click')">Get the weekly email</a><a class="btn ghost" href="assets/investing-canvas-factsheet.pdf" target="_blank" rel="noopener">Download factsheet (PDF)</a><a class="btn ghost" href="assets/investing-canvas-how-it-works.pdf" target="_blank" rel="noopener">How it works (PDF)</a><a class="btn ghost" href="#contact">For allocators</a></div>
+    <p class="hero-note">The weekly email is free: the real numbers, including the bad weeks.</p>
     </div>
     <aside class="livecard" aria-label="Live book summary">
       <div class="lc-top"><span class="lc-pill"><i></i>LIVE BOOK</span><span class="lc-date" id="lcdate"></span></div>
@@ -442,6 +452,14 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     <div class="sec-head"><h2>Weekly updates</h2><p>Every week's results, written up on Substack</p></div>
     <div class="posts" id="posts"></div>
     <p class="more"><a href="https://investingcanvas.substack.com" target="_blank" rel="noopener">Read every update and subscribe on Substack &rarr;</a></p>
+  </section>
+
+  <section id="join">
+    <div class="sec-head"><h2>Follow along</h2><p>Free weekly email, and a waitlist for something deeper</p></div>
+    <div class="join">
+      <div class="jcard"><h3>The weekly email</h3><p>What the portfolio made or lost, which strategies did it, and what I learned. Free, and you can unsubscribe at any time.</p><a class="btn" href="https://investingcanvas.substack.com/subscribe?utm_source=website&utm_medium=join" target="_blank" rel="noopener" onclick="window.gtag&&gtag('event','subscribe_click')">Subscribe free on Substack</a></div>
+      <div class="jcard"><h3>Would you want more?</h3><p>I'm thinking about a paid membership on how I build, test and run the system. Nothing exists yet. If you'd be interested, join the waitlist and tell me what you'd want in it.</p><a class="btn ghost" href="mailto:info@investingcanvas.com?subject=Members%20waitlist&body=Hi%20Louis%2C%0A%0APlease%20add%20me%20to%20the%20waitlist.%0A%0AWhat%20I%27d%20most%20like%20to%20see%3A%0A%0AWhat%20I%27d%20expect%20to%20pay%20per%20month%3A%0A" onclick="window.gtag&&gtag('event','waitlist_click')">Join the waitlist by email</a></div>
+    </div>
   </section>
 
   <section id="contact">
