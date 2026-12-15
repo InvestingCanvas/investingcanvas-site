@@ -281,6 +281,11 @@ tr:last-child td{border-bottom:none}
 .jcard h3{font-size:18px;margin:0 0 6px;font-weight:700}
 .jcard p{font-family:var(--f-text);font-size:16px;line-height:1.5;color:var(--muted);margin:0 0 18px;max-width:52ch}
 .jcard .btn{margin-top:auto}
+.wl{margin-top:auto;width:100%} .wl summary{list-style:none;cursor:pointer} .wl summary::-webkit-details-marker{display:none}
+.wl-in{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)} .wl-in p{font-size:15px;margin:0 0 12px;overflow-wrap:anywhere} .wl-in b{color:var(--ink)}
+.wl-links{display:flex;flex-wrap:wrap;gap:8px}
+.wl-links a,.wl-links button{font:600 13px var(--f-display);color:var(--teal);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:9px 13px;text-decoration:none;cursor:pointer}
+.wl-links a:hover,.wl-links button:hover{border-color:var(--teal)}
 
 /* contact + notes */
 .cta{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--teal);color:#fff;border-radius:16px;padding:32px}
@@ -458,7 +463,9 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     <div class="sec-head"><h2>Follow along</h2><p>Free weekly email, and a waitlist for something deeper</p></div>
     <div class="join">
       <div class="jcard"><h3>The weekly email</h3><p>What the portfolio made or lost, which strategies did it, and what I learned. Free, and you can unsubscribe at any time.</p><a class="btn" href="https://investingcanvas.substack.com/subscribe?utm_source=website&utm_medium=join" target="_blank" rel="noopener" onclick="window.gtag&&gtag('event','subscribe_click')">Subscribe free on Substack</a></div>
-      <div class="jcard"><h3>Would you want more?</h3><p>I'm thinking about a paid membership on how I build, test and run the system. Nothing exists yet. If you'd be interested, join the waitlist and tell me what you'd want in it.</p><a class="btn ghost" href="mailto:info@investingcanvas.com?subject=Members%20waitlist&body=Hi%20Louis%2C%0A%0APlease%20add%20me%20to%20the%20waitlist.%0A%0AWhat%20I%27d%20most%20like%20to%20see%3A%0A%0AWhat%20I%27d%20expect%20to%20pay%20per%20month%3A%0A" onclick="window.gtag&&gtag('event','waitlist_click')">Join the waitlist by email</a></div>
+      <div class="jcard"><h3>Would you want more?</h3><p>I'm thinking about a paid membership on how I build, test and run the system. Nothing exists yet. If you'd be interested, join the waitlist and tell me what you'd want in it.</p><details class="wl"><summary class="btn ghost" onclick="window.gtag&&!this.parentNode.open&&gtag('event','waitlist_click')">Join the waitlist</summary>
+        <div class="wl-in"><p>Email <b>info@investingcanvas.com</b> with the subject "Members waitlist". Pick whichever you use and the message is written for you:</p>
+        <div class="wl-links"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info@investingcanvas.com&amp;su=Members%20waitlist&amp;body=Hi%20Louis%2C%0A%0APlease%20add%20me%20to%20the%20waitlist.%0A%0AWhat%20I%20would%20most%20like%20to%20see%3A%0A%0AWhat%20I%20would%20expect%20to%20pay%20per%20month%3A%0A" target="_blank" rel="noopener">Gmail</a><a href="https://outlook.live.com/mail/0/deeplink/compose?to=info@investingcanvas.com&amp;subject=Members%20waitlist&amp;body=Hi%20Louis%2C%0A%0APlease%20add%20me%20to%20the%20waitlist.%0A%0AWhat%20I%20would%20most%20like%20to%20see%3A%0A%0AWhat%20I%20would%20expect%20to%20pay%20per%20month%3A%0A" target="_blank" rel="noopener">Outlook</a><a href="mailto:info@investingcanvas.com?subject=Members%20waitlist&amp;body=Hi%20Louis%2C%0A%0APlease%20add%20me%20to%20the%20waitlist.%0A%0AWhat%20I%20would%20most%20like%20to%20see%3A%0A%0AWhat%20I%20would%20expect%20to%20pay%20per%20month%3A%0A">Mail app</a><button type="button" onclick="var b=this;navigator.clipboard.writeText('info@investingcanvas.com').then(function(){b.textContent='Copied'},function(){b.textContent='info@investingcanvas.com'})">Copy address</button></div></div></details></div>
     </div>
   </section>
 
