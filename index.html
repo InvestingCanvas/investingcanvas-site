@@ -29,7 +29,9 @@
 <meta name="theme-color" content="#155b69">
 <script>
   // Google Analytics: only on the real domain, never on previews or github.io
-  if (/(^|\.)investingcanvas\.com$/.test(location.hostname)) {
+  // Own visits: open /?notrack once per browser to stop being counted (/?notrack=off to undo)
+  var own = false; try { var q = new URLSearchParams(location.search).get("notrack"); if (q !== null) { if (q === "off") localStorage.removeItem("ic_own"); else localStorage.setItem("ic_own", "1"); } own = localStorage.getItem("ic_own") === "1"; } catch (e) {}
+  if (!own && /(^|\.)investingcanvas\.com$/.test(location.hostname)) {
     var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=G-F0RHJ59K10"; document.head.appendChild(s);
     window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
     gtag("js", new Date()); gtag("config", "G-F0RHJ59K10");
