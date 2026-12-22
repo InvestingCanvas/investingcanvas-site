@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The free weekly email | Investing Canvas</title>
+<meta name="description" content="Rules-based trading with real money, written up in plain English every week. Free.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#155b69">
+<!-- Landing page for paid Instagram boosts. One job: the free weekly email. No returns on this page. -->
+<script>
+  // Label visits as paid Instagram traffic unless the link already carries its own label
+  try { var u = new URL(location.href); if (/^http/.test(u.protocol) && !u.searchParams.has("utm_source")) {
+    u.searchParams.set("utm_source", "instagram"); u.searchParams.set("utm_medium", "paid_social"); u.searchParams.set("utm_campaign", "boost");
+    history.replaceState(null, "", u); } } catch (e) {}
+  var own = false; try { var q = new URLSearchParams(location.search).get("notrack"); if (q !== null) { if (q === "off") localStorage.removeItem("ic_own"); else localStorage.setItem("ic_own", "1"); } own = localStorage.getItem("ic_own") === "1"; } catch (e) {}
+  if (!own && /(^|\.)investingcanvas\.com$/.test(location.hostname)) {
+    var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=G-F0RHJ59K10"; document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date()); gtag("config", "G-F0RHJ59K10");
+  }
+</script>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{--bg:#f3f6f6;--surface:#fff;--ink:#0f2b33;--muted:#5c6e74;--line:#dbe3e5;--teal:#155b69;--neg:#b8413a}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1a1f;--surface:#122329;--ink:#e4eef0;--muted:#93a6ab;--line:#22383f;--teal:#4fb3c2;--neg:#ef7d72;color-scheme:dark}
+  .l{display:none}.d{display:block!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.5 'Source Serif 4',Georgia,serif;-webkit-text-size-adjust:100%}
+main{max-width:520px;margin:0 auto;padding:24px 22px 32px}
+.logo{height:38px;width:auto}.d{display:none}.l:not([hidden]){display:block}
+@media (prefers-color-scheme:dark){.l:not([hidden]){display:none}}
+h1{font:800 clamp(30px,8.6vw,40px)/1.12 Montserrat,system-ui,sans-serif;letter-spacing:-.02em;margin:30px 0 12px;text-wrap:balance}
+p{margin:0}
+.btn{display:block;text-align:center;background:var(--teal);color:var(--surface);font:700 17px/1.2 Montserrat,system-ui,sans-serif;text-decoration:none;padding:18px;border-radius:12px;margin-top:22px}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.note{font-size:15px;color:var(--muted);text-align:center;margin-top:10px}
+section{margin-top:32px;border-top:1px solid var(--line);padding-top:24px}
+h2{font:700 19px/1.3 Montserrat,system-ui,sans-serif;margin:0 0 10px}
+ul{margin:0;padding-left:20px}li{margin:6px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font:600 17px Montserrat,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+th{font-size:13.5px;color:var(--muted);text-align:left;font-weight:600;padding-bottom:6px}
+td{border-top:1px solid var(--line);padding:10px 0}th:last-child,td:last-child{text-align:right}td:first-child{color:var(--neg)}
+footer{margin-top:32px;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--muted)}footer a{color:inherit}footer p+p{margin-top:8px}
+</style>
+</head>
+<body><main>
+<img class="logo l" src="../assets/logo.png" alt="Investing Canvas"><img class="logo d" src="../assets/logo-white.png" alt="Investing Canvas">
+<h1>I trade by rules, then write up what happened.</h1>
+<p>I'm Louis. I trade my own money with a fixed set of rules, and every week I email you how it went, in plain English. The bad weeks go in too.</p>
+<a class="btn" href="https://investingcanvas.substack.com/subscribe?utm_source=instagram&utm_medium=paid_social&utm_campaign=boost" onclick="window.gtag&&gtag('event','subscribe_click',{page:'insta'})">Get the free weekly email</a>
+<p class="note">Free. Unsubscribe whenever you like.</p>
+<section>
+<h2>What you'll get</h2>
+<ul><li>What the portfolio made or lost that week</li><li>Which strategies did it, and why</li><li>What I learned, mistakes included</li></ul>
+</section>
+<section>
+<h2>The sort of thing I write about</h2>
+<p>Losses are harder to undo than they look:</p>
+<table><thead><tr><th>If you lose</th><th>You need this to get back</th></tr></thead><tbody>
+<tr><td>&minus;10%</td><td>+11%</td></tr><tr><td>&minus;25%</td><td>+33%</td></tr><tr><td>&minus;50%</td><td>+100%</td></tr></tbody></table>
+<p>That's why keeping losses small matters more than being right.</p>
+<a class="btn" href="https://investingcanvas.substack.com/subscribe?utm_source=instagram&utm_medium=paid_social&utm_campaign=boost" onclick="window.gtag&&gtag('event','subscribe_click',{page:'insta'})">Get the free weekly email</a>
+</section>
+<footer><p>For education only. This isn't investment advice, and nothing is for sale here. Trading can lose you money.</p><p><a href="/">investingcanvas.com</a></p></footer>
+</main></body>
+</html>
