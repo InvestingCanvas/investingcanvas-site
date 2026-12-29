@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy | Investing Canvas</title>
+<meta name="description" content="What Investing Canvas does with your email address, in plain English.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#155b69">
+<script>
+  var own = false; try { var q = new URLSearchParams(location.search).get("notrack"); if (q !== null) { if (q === "off") localStorage.removeItem("ic_own"); else localStorage.setItem("ic_own", "1"); } own = localStorage.getItem("ic_own") === "1"; } catch (e) {}
+  if (!own && /(^|\.)investingcanvas\.com$/.test(location.hostname)) {
+    var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=G-F0RHJ59K10"; document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date()); gtag("config", "G-F0RHJ59K10");
+  }
+</script>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{--bg:#f3f6f6;--surface:#fff;--ink:#0f2b33;--muted:#5c6e74;--line:#dbe3e5;--teal:#155b69;--neg:#b8413a}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1a1f;--surface:#122329;--ink:#e4eef0;--muted:#93a6ab;--line:#22383f;--teal:#4fb3c2;--neg:#ef7d72;color-scheme:dark}
+  .l{display:none}.d{display:block!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.5 'Source Serif 4',Georgia,serif;-webkit-text-size-adjust:100%}
+main{max-width:520px;margin:0 auto;padding:24px 22px 32px}
+.logo{height:38px;width:auto}.d{display:none}.l:not([hidden]){display:block}
+@media (prefers-color-scheme:dark){.l:not([hidden]){display:none}}
+h1{font:800 clamp(30px,8.6vw,40px)/1.12 Montserrat,system-ui,sans-serif;letter-spacing:-.02em;margin:30px 0 12px;text-wrap:balance}
+p{margin:0}
+.btn{display:block;text-align:center;background:var(--teal);color:var(--surface);font:700 17px/1.2 Montserrat,system-ui,sans-serif;text-decoration:none;padding:18px;border-radius:12px;margin-top:22px}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.note{font-size:15px;color:var(--muted);text-align:center;margin-top:10px}
+section{margin-top:32px;border-top:1px solid var(--line);padding-top:24px}
+h2{font:700 19px/1.3 Montserrat,system-ui,sans-serif;margin:0 0 10px}
+ul{margin:0;padding-left:20px}li{margin:6px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font:600 17px Montserrat,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+th{font-size:13.5px;color:var(--muted);text-align:left;font-weight:600;padding-bottom:6px}
+td{border-top:1px solid var(--line);padding:10px 0}th:last-child,td:last-child{text-align:right}td:first-child{color:var(--neg)}
+footer{margin-top:32px;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--muted)}footer a{color:inherit}footer p+p{margin-top:8px}
+.sub{display:block;width:100%;height:150px;border:0;border-radius:12px;margin-top:20px;background:#fff}
+.vid{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:12px;overflow:hidden;background:#0c1a1f;cursor:pointer;margin-top:14px}
+.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.vid span{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:rgba(15,43,51,.88)}
+.vid span::after{content:"";position:absolute;left:27px;top:21px;border:solid transparent;border-width:13px 0 13px 20px;border-left-color:#fff}
+.vid:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+</style>
+</head>
+<body><main id="top">
+<img class="logo l" src="../assets/logo.png" alt="Investing Canvas"><img class="logo d" src="../assets/logo-white.png" alt="Investing Canvas">
+<h1>Privacy</h1>
+<p>Investing Canvas is a free weekly email about rules-based trading, written by Louis. This page says what happens to your details.</p>
+<section><h2>What I collect</h2>
+<ul><li>Your email address, if you sign up here, on Substack, or on a form in an Instagram or Facebook ad.</li><li>Basic visit numbers for this website, through Google Analytics. This uses cookies.</li></ul></section>
+<section><h2>What I use it for</h2>
+<p>To send you the guide you asked for and the weekly email. I don't sell your email address or pass it to advertisers.</p></section>
+<section><h2>Who else handles it</h2>
+<p>Substack stores the email list and sends the emails. If you signed up through an ad, Meta collects your answers and passes them to me. Google handles the website numbers. Each has its own privacy policy.</p></section>
+<section><h2>Your choices</h2>
+<p>Every email has an unsubscribe link. To see the details I hold, correct them or have them deleted, reply to any email from me and I'll do it.</p></section>
+<footer><p>Last updated: December 2026</p><p><a href="/">investingcanvas.com</a></p></footer>
+</main></body>
+</html>
