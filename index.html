@@ -301,6 +301,14 @@ tr:last-child td{border-bottom:none}
 @media (max-width:760px){.cta{grid-template-columns:minmax(0,1fr);padding:24px}}
 .notes{font-size:12.5px;color:var(--muted);line-height:1.6;padding-block:32px 40px;max-width:90ch}
 .cta .mail{font-family:var(--f-data);font-size:15px;opacity:1;user-select:all;margin-top:14px}
+/* free guide box */
+.gbox{display:flex;align-items:center;gap:16px;margin-top:22px;padding:14px 20px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;color:var(--ink);text-decoration:none}
+.gbox:hover{border-color:var(--teal)}
+.gbox b{display:block;font:700 16px/1.35 var(--f-display)}
+.gbox small{display:block;font-family:var(--f-text);font-size:15px;line-height:1.4;color:var(--muted);margin-top:2px}
+.gbox .btn{margin-left:auto;flex:none}
+.gbox + .hero{padding-top:36px}
+@media (max-width:620px){.gbox{flex-wrap:wrap;margin-top:16px;padding:14px 16px}.gbox .btn{margin-left:0}}
 /* substack posts */
 .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media (max-width:900px){.posts{grid-template-columns:minmax(0,1fr)}}
@@ -332,6 +340,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 
 <aside class="rail" id="rail" aria-label="Jump to section"></aside>
 <main class="wrap" id="top">
+  <a class="gbox" id="guide" href="/insta/?utm_source=website&amp;utm_medium=home_box" onclick="try{if(/utm_source=/.test(location.search))this.href='/insta/'+location.search}catch(e){};window.gtag&&gtag('event','guide_click')"><span><b>How many losses in a row should you expect?</b><small>Free one-page guide. More than you'd think, even when a strategy works.</small></span><span class="btn">Get the free guide</span></a>
   <div class="hero">
    <div class="hero-grid">
     <div class="hero-copy">
