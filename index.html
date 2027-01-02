@@ -298,7 +298,7 @@ tr:last-child td{border-bottom:none}
 .wf input[type=email]:focus-visible,.wf textarea:focus-visible,.wf .chips input:focus-visible+span,.wf .btn:focus-visible{outline:2px solid var(--teal-2);outline-offset:2px}
 .wf .btn{justify-content:center;font-size:15px;padding:14px 20px;cursor:pointer} .wf .btn:disabled{opacity:.6;cursor:default}
 .wf small{display:block;font-size:13px;line-height:1.45;color:var(--muted)} .wf small a{color:inherit}
-.wf .hp{position:absolute;left:-9999px} .wf-msg{margin:0;font:600 14.5px/1.45 var(--f-display);color:var(--neg)} .wf-msg:empty{display:none}
+.wf-msg{margin:0;font:600 14.5px/1.45 var(--f-display);color:var(--neg)} .wf-msg:empty{display:none}
 .wf-done h3{font-size:20px;margin:0 0 8px} .wf-done p{font-family:var(--f-text);font-size:17px;line-height:1.5;color:var(--muted);margin:0 0 18px}
 @media (max-width:820px){.wait{grid-template-columns:minmax(0,1fr);padding:24px 18px}}
 
@@ -425,7 +425,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
         <div><label for="wf-w">What would you most want to see? <em>(optional)</em></label><textarea id="wf-w" name="want" rows="2" maxlength="1000"></textarea></div>
         <fieldset><legend>What would you pay a month? <em>(optional)</em></legend><div class="chips">
           <label><input type="radio" name="pay" value="Under $20"><span>Under $20</span></label><label><input type="radio" name="pay" value="$20 to $50"><span>$20 to $50</span></label><label><input type="radio" name="pay" value="$50 to $100"><span>$50 to $100</span></label><label><input type="radio" name="pay" value="Over $100"><span>Over $100</span></label></div></fieldset>
-        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="wf-msg" id="wf-msg" role="alert"></p>
         <button class="btn" type="submit">Join the waitlist</button>
         <small>I'll only use this to contact you about the membership. <a href="/privacy/">Privacy</a></small>
@@ -712,7 +711,7 @@ const WF = { url: "https://docs.google.com/forms/d/e/1FAIpQLSdNG_-j5lDXXecLxxbeP
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { msg.textContent = "Please check your email address."; $("wf-e").focus(); return; }
     btn.disabled = true; btn.textContent = "Joining…";
     try {
-      if (WF.url && !d.get("website")) await fetch(WF.url, { method: "POST", mode: "no-cors", body: new URLSearchParams({ [WF.email]: em, [WF.want]: d.get("want") || "", ...(d.get("pay") ? { [WF.pay]: d.get("pay") } : {}) }) });
+      await fetch(WF.url, { method: "POST", mode: "no-cors", body: new URLSearchParams({ [WF.email]: em, [WF.want]: d.get("want") || "", ...(d.get("pay") ? { [WF.pay]: d.get("pay") } : {}) }) });
       window.gtag && gtag("event", "waitlist_join");
       const done = document.createElement("div"); done.className = "wf-done"; done.tabIndex = -1;
       done.innerHTML = `<h3>You're on the waitlist. Thank you.</h3><p>I'll email you if the membership goes ahead. In the meantime, my weekly results are free.</p><a class="btn" href="https://investingcanvas.substack.com/subscribe?utm_source=website&utm_medium=waitlist" target="_blank" rel="noopener" onclick="window.gtag&&gtag('event','subscribe_click')">Get the weekly email</a>`;
