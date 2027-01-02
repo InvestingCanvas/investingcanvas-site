@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Position Size Calculator for Stocks (Free, No Sign-Up)</title>
+<meta name="description" content="Free position size calculator for stocks. Enter your account size, risk, buy price and stop price to see how many shares to buy, and what a losing streak does.">
+<link rel="canonical" href="https://www.investingcanvas.com/guides/position-size-calculator/">
+<meta property="og:type" content="article"><meta property="og:title" content="Position size calculator for stocks">
+<meta property="og:description" content="Free position size calculator for stocks. Enter your account size, risk, buy price and stop price to see how many shares to buy, and what a losing streak does.">
+<meta property="og:url" content="https://www.investingcanvas.com/guides/position-size-calculator/"><meta property="og:image" content="https://www.investingcanvas.com/assets/share.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#155b69">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Position size calculator for stocks","datePublished":"2027-01-02","dateModified":"2027-01-02","author":{"@type":"Person","name":"Louis","url":"https://www.investingcanvas.com/"},"publisher":{"@type":"Organization","name":"Investing Canvas","logo":{"@type":"ImageObject","url":"https://www.investingcanvas.com/assets/logo.png"}},"mainEntityOfPage":"https://www.investingcanvas.com/guides/position-size-calculator/"}</script>
+<script>
+  var own = false; try { var q = new URLSearchParams(location.search).get("notrack"); if (q !== null) { if (q === "off") localStorage.removeItem("ic_own"); else localStorage.setItem("ic_own", "1"); } own = localStorage.getItem("ic_own") === "1"; } catch (e) {}
+  if (!own && /(^|\.)investingcanvas\.com$/.test(location.hostname)) {
+    var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=G-F0RHJ59K10"; document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date()); gtag("config", "G-F0RHJ59K10");
+  }
+</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg"><link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{--bg:#f3f6f6;--surface:#fff;--ink:#0f2b33;--muted:#5c6e74;--line:#dbe3e5;--teal:#155b69;--neg:#b8413a;--spx:#7d8c91}
+.d{display:none}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1a1f;--surface:#122329;--ink:#e4eef0;--muted:#93a6ab;--line:#22383f;--teal:#4fb3c2;--neg:#ef7d72;--spx:#8b9da3;color-scheme:dark}.l{display:none}.d{display:block}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.6 'Source Serif 4',Georgia,serif;-webkit-text-size-adjust:100%}
+main{max-width:700px;margin:0 auto;padding:24px 22px 36px}
+.logo{height:38px;width:auto}
+h1{font:800 clamp(31px,7vw,46px)/1.12 Montserrat,system-ui,sans-serif;letter-spacing:-.02em;margin:34px 0 10px;text-wrap:balance}
+h2{font:700 24px/1.3 Montserrat,system-ui,sans-serif;margin:42px 0 10px;text-wrap:balance}
+p{margin:0 0 16px}a{color:var(--teal)}
+.by{font-size:16px;color:var(--muted);margin-bottom:24px}
+.ans{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}.ans p:last-child{margin:0}
+ul{margin:0 0 16px;padding-left:22px}li{margin:8px 0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font:600 17px Montserrat,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+th{font-size:14px;color:var(--muted);text-align:right;font-weight:600;padding-bottom:6px}td{border-top:1px solid var(--line);padding:11px 0;text-align:right}
+th:first-child,td:first-child{text-align:left}.neg{color:var(--neg)}
+figure{margin:20px 0;position:relative}figcaption{font-size:15px;line-height:1.45;color:var(--muted);margin-top:6px}
+svg{display:block;overflow:visible;width:100%;height:auto;touch-action:pan-y}svg text{font:600 14px Montserrat,system-ui,sans-serif;fill:var(--muted)}svg .lab{font-size:16px;font-weight:700;fill:var(--ink)}
+svg .lab{paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+@media (max-width:560px){svg text{font-size:20px}svg .lab{font-size:24px}}
+.grid{stroke:var(--line)}.zero{stroke:var(--muted);stroke-width:1}.me,.spx{fill:none;stroke-width:2;stroke-linejoin:round}.me{stroke:var(--teal);stroke-width:2.5}.spx{stroke:var(--spx)}
+.hx{stroke:var(--muted);stroke-dasharray:3 3}.dm{fill:var(--teal);stroke:var(--bg);stroke-width:2}.ds{fill:var(--spx);stroke:var(--bg);stroke-width:2}
+#tip{position:absolute;top:0;left:0;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:600 13.5px/1.5 Montserrat,system-ui,sans-serif;white-space:nowrap}#tip[hidden]{display:none}
+.join{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;margin:32px 0}.join h2{margin:0 0 6px;font-size:21px}.join p{margin:0}
+.sub{display:block;width:100%;height:150px;border:0;border-radius:12px;margin-top:14px;background:#fff}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;font-size:15px;line-height:1.5;color:var(--muted)}footer a{color:inherit}footer p{margin:0 0 8px}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+td+td,th+th{padding-left:14px}@media (max-width:560px){table{font-size:15.5px}}
+.small{font-size:15px;line-height:1.5;color:var(--muted)}ol{margin:0 0 16px;padding-left:26px}ol li{margin:12px 0}
+.formula{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;font:700 18px/1.4 Montserrat,system-ui,sans-serif}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 18px;font:600 18px/1.5 Montserrat,system-ui,sans-serif}.calc p{margin:0}.calc input{display:block;width:100%;margin:14px 0;accent-color:var(--teal);height:28px}
+.bars{margin:10px 0 14px;font:600 15.5px/1.35 Montserrat,system-ui,sans-serif;font-variant-numeric:tabular-nums}.bars div{display:grid;grid-template-columns:200px 1fr 62px;gap:10px;align-items:center;padding:7px 0}.bars i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--spx)}.bars .m i{background:var(--teal)}.bars b{text-align:right}
+@media (max-width:560px){.bars div{grid-template-columns:1fr 62px;gap:3px 10px}.bars span{grid-column:1/-1}}
+.area{fill:var(--neg);opacity:.16}.ddl{fill:none;stroke:var(--neg);stroke-width:2}.dn{fill:var(--neg);stroke:var(--bg);stroke-width:2}
+.next{list-style:none;padding:0}.next li{border-top:1px solid var(--line);padding:12px 0;margin:0}.next a{font:700 17px/1.35 Montserrat,system-ui,sans-serif}.next span{display:block;font-size:16px;color:var(--muted)}
+.pc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0 12px;font-family:Montserrat,system-ui,sans-serif}
+.pc .in{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}.pc label{font-size:15px;font-weight:600;line-height:1.35}.pc input{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--muted);border-radius:10px;background:var(--bg);color:var(--ink);font:600 18px Montserrat,system-ui,sans-serif}.pc input:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
+.res{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}.res .big{font-size:46px;font-weight:800;line-height:1.1;margin:0 0 12px;color:var(--teal);overflow-wrap:anywhere}.res small{font-size:20px;font-weight:700}
+.res dl{margin:0;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}.res dl div{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding:9px 0}.res dt{color:var(--muted)}.res dd{margin:0}.msg{margin:10px 0 0;font-size:15.5px;font-weight:600;line-height:1.45;color:var(--neg)}
+@media (max-width:480px){.pc .in{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<a href="../../" aria-label="Investing Canvas home"><img class="logo l" src="../../assets/logo.png" alt="Investing Canvas"><img class="logo d" src="../../assets/logo-white.png" alt="Investing Canvas"></a>
+<article>
+<h1>Position size calculator for stocks</h1>
+<p class="by">By Louis. Updated 2 January 2027.</p>
+<p>Put in what you have, what you're willing to lose, and where you'd get out. It tells you how many shares to buy.</p>
+<form class="pc" id="pc" novalidate>
+<div class="in">
+<label>Account size<input id="acc" type="number" inputmode="decimal" min="0" step="any" value="10000"></label>
+<label>Most you'd lose on this trade (%)<input id="risk" type="number" inputmode="decimal" min="0" max="100" step="any" value="1"></label>
+<label>Buy price<input id="ent" type="number" inputmode="decimal" min="0" step="any" value="50"></label>
+<label>Price you'd get out at<input id="stp" type="number" inputmode="decimal" min="0" step="any" value="46"></label>
+</div>
+<div class="res" aria-live="polite"><p class="big"><span id="n">25</span> <small id="u">shares</small></p>
+<dl><div><dt>You'd be putting in</dt><dd id="val">1,250</dd></div><div><dt>Share of your account</dt><dd id="pct">12.5%</dd></div><div><dt>Loss if it hits your exit</dt><dd id="loss">100</dd></div><div><dt>Six losses like that in a row</dt><dd id="six">&minus;5.9%</dd></div></dl>
+<p class="msg" id="msg" hidden></p></div>
+</form>
+<p class="small">Use the same currency for everything. What you type stays on your device. Trading costs aren't included.</p>
+<h2>The formula</h2>
+<p class="formula">money you'd risk &divide; (buy price &minus; exit price)</p>
+<p>With 10,000 and a 1% risk, you'd risk 100. If you buy at 50 and get out at 46, you lose 4 on each share. So 100 &divide; 4 = 25 shares.</p>
+<p>A nearer exit means more shares. A further one means fewer. Either way, you lose about the same if you're wrong.</p>
+<h2>How much should you risk per trade?</h2>
+<p>I can't tell you what's right for you. But look at what ten losses in a row would do:</p>
+<div class="scroll"><table><thead><tr><th>Risk per trade</th><th>Account after 10 losses</th><th>Gain needed to recover</th></tr></thead><tbody><tr><td>0.5%</td><td class="neg">−4.9%</td><td>+5.1%</td></tr><tr><td>1%</td><td class="neg">−9.6%</td><td>+10.6%</td></tr><tr><td>2%</td><td class="neg">−18.3%</td><td>+22.4%</td></tr><tr><td>5%</td><td class="neg">−40.1%</td><td>+67.0%</td></tr></tbody></table></div>
+<p>Ten in a row sounds unlikely, but trade for long enough and long losing streaks do turn up. In my own account I've had ten losing days in a row.</p>
+<div class="join"><h2>See how it goes from here</h2><p>I send one free email a week with what my portfolio made or lost, bad weeks included.</p>
+<iframe class="sub" src="https://investingcanvas.substack.com/embed?utm_source=website&utm_medium=guide&utm_campaign=position_size" title="Enter your email to subscribe" scrolling="no" loading="lazy"></iframe></div>
+<h2>Where the calculator can let you down</h2>
+<ul>
+<li><strong>Prices can jump past your exit.</strong> A stock can close at 50 and open at 40 after bad news. You'd lose more than you planned.</li>
+<li><strong>A very near exit makes a huge position.</strong> The sums can tell you to put in more than you own. I'd set a limit on how much goes into any one stock as well.</li>
+<li><strong>Five similar trades can act like one big one.</strong> If you own five tech stocks, they can all fall on the same day.</li>
+</ul>
+<h2>Common questions</h2>
+<p><strong>Does it work if I'm betting on a fall?</strong><br>Yes. Put in an exit price above your entry price and it works out a short position. Losses on a short can be much bigger than planned if the price jumps.</p>
+<p><strong>Can I use it for forex or futures?</strong><br>Not as it is. Those trade in lots and contracts with their own sizes, so the answer would be wrong.</p>
+<p><strong>Why does it round down?</strong><br>So you never risk more than you asked for. If your broker sells part shares, you can go slightly higher.</p>
+<p><strong>What matters more, the size or the entry?</strong><br>People spend most of their time on entries. But a good entry with too big a position can still wreck an account. See <a href="../max-drawdown-meaning/">what a big fall takes to recover from</a>.</p>
+
+<h2>Read next</h2><ul class="next"><li><a href="../is-algo-trading-profitable/">Is algo trading profitable? My real results after 3 years</a><span>Three years of real-money results, losing months included.</span></li><li><a href="../does-trend-following-still-work/">Does trend following still work?</a><span>What 137 years of data says, and what it&#x27;s like to live with.</span></li><li><a href="../average-hedge-fund-return-2026/">What was the average hedge fund return in 2026?</a><span>The average fund, the big names, the S&amp;P 500 and my own portfolio.</span></li></ul></article>
+<footer><p>This is my own experience, not financial advice. Past results don't tell you what comes next, and you can lose money. Results are from my own broker accounts and haven't been audited. They're before tax.</p><p><a href="../../">Live track record</a> &middot; <a href="https://investingcanvas.substack.com">Substack</a> &middot; <a href="../../privacy/">Privacy</a></p></footer>
+</main>
+<script>
+(() => {
+const $ = id => document.getElementById(id), num = id => $(id).value.trim() === "" ? NaN : Number($(id).value);
+const size = (acc, risk, ent, stp) => {
+  if (![acc, risk, ent, stp].every(Number.isFinite) || acc <= 0 || risk <= 0 || risk > 100 || ent <= 0 || stp < 0) return { err: "Fill in all four boxes. Everything needs to be above zero, and the risk can't be more than 100%." };
+  const per = Math.abs(ent - stp); if (per === 0) return { err: "Your exit price needs to be different from your buy price." };
+  const n = Math.floor(acc * risk / 100 / per + 1e-9);
+  return { n, value: n * ent, pct: n * ent / acc * 100, loss: n * per, six: (1 - Math.pow(1 - n * per / acc, 6)) * 100, short: stp > ent };
+};
+window.icSize = size;
+const f = (v, d) => v.toLocaleString("en-GB", { minimumFractionDigits: d, maximumFractionDigits: d }), m = v => f(v, Math.abs(v - Math.round(v)) < 0.005 ? 0 : 2);
+const draw = () => {
+  const r = size(num("acc"), num("risk"), num("ent"), num("stp")), msg = $("msg"); let t = r.err || "";
+  if (r.err) { $("n").textContent = "\u2013"; $("u").textContent = "shares"; for (const k of ["val","pct","loss","six"]) $(k).textContent = "\u2013"; }
+  else {
+    $("n").textContent = f(r.n, 0); $("u").textContent = (r.n === 1 ? "share" : "shares") + (r.short ? " short" : "");
+    $("val").textContent = m(r.value); $("pct").textContent = f(r.pct, 1) + "%"; $("loss").textContent = m(r.loss); $("six").textContent = r.n ? "\u2212" + f(r.six, 1) + "%" : "0%";
+    if (r.n === 0) t = "One share would already risk more than you said. You'd need a nearer exit, or to skip this one.";
+    else if (r.pct > 100) t = "That's more than your whole account, so you'd be borrowing. Your exit is very close to your buy price, and a sudden jump could cost far more than planned.";
+    else if (r.pct > 25) t = "That's more than a quarter of your account in one stock. If the price jumps past your exit, the loss will be bigger than shown.";
+  }
+  msg.textContent = t; msg.hidden = !t;
+};
+$("pc").addEventListener("input", draw); $("pc").addEventListener("submit", e => e.preventDefault()); draw();
+let used = false; $("pc").addEventListener("change", () => { if (!used) { used = true; window.gtag && gtag("event", "calculator_use", { page: "position_size" }); } });
+})();
+</script>
+</body></html>
