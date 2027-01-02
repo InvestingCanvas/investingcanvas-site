@@ -283,11 +283,24 @@ tr:last-child td{border-bottom:none}
 .jcard h3{font-size:18px;margin:0 0 6px;font-weight:700}
 .jcard p{font-family:var(--f-text);font-size:16px;line-height:1.5;color:var(--muted);margin:0 0 18px;max-width:52ch}
 .jcard .btn{margin-top:auto}
-.wl{margin-top:auto;width:100%} .wl summary{list-style:none;cursor:pointer} .wl summary::-webkit-details-marker{display:none}
-.wl-in{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)} .wl-in p{font-size:15px;margin:0 0 12px;overflow-wrap:anywhere} .wl-in b{color:var(--ink)}
-.wl-links{display:flex;flex-wrap:wrap;gap:8px}
-.wl-links a,.wl-links button{font:600 13px var(--f-display);color:var(--teal);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:9px 13px;text-decoration:none;cursor:pointer}
-.wl-links a:hover,.wl-links button:hover{border-color:var(--teal)}
+.wait{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 48px;align-items:start;padding:32px}
+.wait h2{font-size:26px;line-height:1.2;margin:0 0 12px;text-wrap:balance}
+.wait-copy p{font-family:var(--f-text);font-size:17px;line-height:1.5;color:var(--muted);margin:0 0 12px;max-width:46ch}
+.wait-copy p.nb{color:var(--ink);font-weight:600}
+.wf{display:grid;gap:16px}
+.wf label,.wf legend{display:block;font:700 13.5px var(--f-display);color:var(--ink);padding:0;margin:0 0 6px} .wf em{font-style:normal;font-weight:500;color:var(--muted)}
+.wf input[type=email],.wf textarea{display:block;width:100%;box-sizing:border-box;font:400 16px/1.4 var(--f-text);color:var(--ink);background:var(--bg);border:1px solid var(--bench);border-radius:10px;padding:11px 13px}
+.wf textarea{resize:vertical;min-height:76px}
+.wf fieldset{border:0;margin:0;padding:0;min-width:0} .wf .chips{display:flex;flex-wrap:wrap;gap:8px}
+.wf .chips label{position:relative;margin:0;font-weight:600;cursor:pointer} .wf .chips input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.wf .chips span{display:block;padding:11px 14px;border:1px solid var(--bench);border-radius:10px;background:var(--bg)}
+.wf .chips input:checked+span{background:var(--teal);border-color:var(--teal);color:var(--surface)}
+.wf input[type=email]:focus-visible,.wf textarea:focus-visible,.wf .chips input:focus-visible+span,.wf .btn:focus-visible{outline:2px solid var(--teal-2);outline-offset:2px}
+.wf .btn{justify-content:center;font-size:15px;padding:14px 20px;cursor:pointer} .wf .btn:disabled{opacity:.6;cursor:default}
+.wf small{display:block;font-size:13px;line-height:1.45;color:var(--muted)} .wf small a{color:inherit}
+.wf .hp{position:absolute;left:-9999px} .wf-msg{margin:0;font:600 14.5px/1.45 var(--f-display);color:var(--neg)} .wf-msg:empty{display:none}
+.wf-done h3{font-size:20px;margin:0 0 8px} .wf-done p{font-family:var(--f-text);font-size:17px;line-height:1.5;color:var(--muted);margin:0 0 18px}
+@media (max-width:820px){.wait{grid-template-columns:minmax(0,1fr);padding:24px 18px}}
 
 /* contact + notes */
 .cta{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--teal);color:#fff;border-radius:16px;padding:32px}
@@ -401,6 +414,25 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     </div>
   </section>
 
+  <section id="members" aria-labelledby="members-h">
+    <div class="panel wait">
+      <div class="wait-copy"><h2 id="members-h">Want to see how it's built?</h2>
+        <p>I'm considering a small paid membership: how I build, test and run the system, mistakes included.</p>
+        <p>Join the waitlist and you'll hear first. What you tell me will decide what goes in it.</p>
+        <p class="nb">No payment, no commitment.</p></div>
+      <form class="wf" id="wf" novalidate>
+        <div><label for="wf-e">Your email</label><input type="email" id="wf-e" name="email" autocomplete="email" maxlength="200" required></div>
+        <div><label for="wf-w">What would you most want to see? <em>(optional)</em></label><textarea id="wf-w" name="want" rows="2" maxlength="1000"></textarea></div>
+        <fieldset><legend>What would you pay a month? <em>(optional)</em></legend><div class="chips">
+          <label><input type="radio" name="pay" value="Under $20"><span>Under $20</span></label><label><input type="radio" name="pay" value="$20 to $50"><span>$20 to $50</span></label><label><input type="radio" name="pay" value="$50 to $100"><span>$50 to $100</span></label><label><input type="radio" name="pay" value="Over $100"><span>Over $100</span></label></div></fieldset>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="wf-msg" id="wf-msg" role="alert"></p>
+        <button class="btn" type="submit">Join the waitlist</button>
+        <small>I'll only use this to contact you about the membership. <a href="/privacy/">Privacy</a></small>
+      </form>
+    </div>
+  </section>
+
   <section id="risk">
     <div class="sec-head"><h2>Risk</h2><p>Annualised from live daily returns since 1 Jan 2025</p></div>
     <div class="grid2">
@@ -462,12 +494,10 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   </section>
 
   <section id="join">
-    <div class="sec-head"><h2>Follow along</h2><p>Free weekly email, and a waitlist for something deeper</p></div>
+    <div class="sec-head"><h2>Follow along</h2><p>A free weekly email, and a waitlist for the membership</p></div>
     <div class="join">
       <div class="jcard"><h3>The weekly email</h3><p>What the portfolio made or lost, which strategies did it, and what I learned. Free, and you can unsubscribe at any time.</p><a class="btn" href="https://investingcanvas.substack.com/subscribe?utm_source=website&utm_medium=join" target="_blank" rel="noopener" onclick="window.gtag&&gtag('event','subscribe_click')">Subscribe free on Substack</a></div>
-      <div class="jcard"><h3>Would you want more?</h3><p>I'm thinking about a paid membership on how I build, test and run the system. Nothing exists yet. If you'd be interested, join the waitlist and tell me what you'd want in it.</p><details class="wl"><summary class="btn ghost" onclick="window.gtag&&!this.parentNode.open&&gtag('event','waitlist_click')">Join the waitlist</summary>
-        <div class="wl-in"><p>Email <b>investingcanvas@gmail.com</b> with the subject "Members waitlist". Pick whichever you use and the message is written for you:</p>
-        <div class="wl-links"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=investingcanvas@gmail.com&amp;su=Members%20waitlist&amp;body=Hi%20Louis%2C%0A%0APlease%20add%20me%20to%20the%20waitlist.%0A%0AWhat%20I%20would%20most%20like%20to%20see%3A%0A%0AWhat%20I%20would%20expect%20to%20pay%20per%20month%3A%0A" target="_blank" rel="noopener">Gmail</a><a href="https://outlook.live.com/mail/0/deeplink/compose?to=investingcanvas@gmail.com&amp;subject=Members%20waitlist&amp;body=Hi%20Louis%2C%0A%0APlease%20add%20me%20to%20the%20waitlist.%0A%0AWhat%20I%20would%20most%20like%20to%20see%3A%0A%0AWhat%20I%20would%20expect%20to%20pay%20per%20month%3A%0A" target="_blank" rel="noopener">Outlook</a><a href="mailto:investingcanvas@gmail.com?subject=Members%20waitlist&amp;body=Hi%20Louis%2C%0A%0APlease%20add%20me%20to%20the%20waitlist.%0A%0AWhat%20I%20would%20most%20like%20to%20see%3A%0A%0AWhat%20I%20would%20expect%20to%20pay%20per%20month%3A%0A">Mail app</a><button type="button" onclick="var b=this;navigator.clipboard.writeText('investingcanvas@gmail.com').then(function(){b.textContent='Copied'},function(){b.textContent='investingcanvas@gmail.com'})">Copy address</button></div></div></details></div>
+      <div class="jcard"><h3>Want to see how it's built?</h3><p>I'm considering a small paid membership on how I build, test and run the system. Join the waitlist and you'll hear first.</p><a class="btn ghost" href="#members">Join the waitlist</a></div>
     </div>
   </section>
 
@@ -672,6 +702,25 @@ function draw() {
 document.querySelectorAll("#rangeSeg button").forEach((b) => b.addEventListener("click", () => { range = b.dataset.r; document.querySelectorAll("#rangeSeg button").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); }));
 document.querySelectorAll("#scaleSeg button").forEach((b) => b.addEventListener("click", () => { scale = b.dataset.s; document.querySelectorAll("#scaleSeg button").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); }));
 draw(); let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(draw, 120); });
+// members waitlist: posts to a private Google Form in the investingcanvas account
+const WF = { url: "https://docs.google.com/forms/d/e/1FAIpQLSdNG_-j5lDXXecLxxbeP_jqxdyK_vDQH51vB99Ujym-axJwSw/formResponse", email: "entry.967346419", want: "entry.1799540155", pay: "entry.396877039" };
+(() => {
+  const f = $("wf"), msg = $("wf-msg"), btn = f.querySelector("button"); if (!f) return;
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault(); msg.textContent = "";
+    const d = new FormData(f), em = (d.get("email") || "").trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { msg.textContent = "Please check your email address."; $("wf-e").focus(); return; }
+    btn.disabled = true; btn.textContent = "Joining…";
+    try {
+      if (WF.url && !d.get("website")) await fetch(WF.url, { method: "POST", mode: "no-cors", body: new URLSearchParams({ [WF.email]: em, [WF.want]: d.get("want") || "", ...(d.get("pay") ? { [WF.pay]: d.get("pay") } : {}) }) });
+      window.gtag && gtag("event", "waitlist_join");
+      const done = document.createElement("div"); done.className = "wf-done"; done.tabIndex = -1;
+      done.innerHTML = `<h3>You're on the waitlist. Thank you.</h3><p>I'll email you if the membership goes ahead. In the meantime, my weekly results are free.</p><a class="btn" href="https://investingcanvas.substack.com/subscribe?utm_source=website&utm_medium=waitlist" target="_blank" rel="noopener" onclick="window.gtag&&gtag('event','subscribe_click')">Get the weekly email</a>`;
+      f.replaceWith(done); done.focus({ preventScroll: true });
+    } catch { btn.disabled = false; btn.textContent = "Join the waitlist"; msg.textContent = "That didn't send. Please try again, or email investingcanvas@gmail.com."; }
+  });
+})();
+
 // side rail: one dash per visible section, current one highlighted
 (() => {
   const rail = $("rail"); if (!rail) return;
